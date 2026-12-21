@@ -1208,6 +1208,24 @@ body::after {
     .talisman-pick-icon { font-size: 28px; display: block; margin-bottom: 6px; }
     .talisman-pick-name { font-size: 13px; font-weight: 800; color: #F5E0A6; }
 
+  
+    .talisman-pick-btn.real-bujeok {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 2px solid #9E2622;
+      background: linear-gradient(175deg, #F6D57A, #E2AC44);
+      aspect-ratio: 3 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45), inset 0 0 0 4px rgba(178, 38, 34, 0.22);
+    }
+    .talisman-pick-btn.real-bujeok svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="운명서당 · 2027 정미년 무료 사주 & 반려동물 운세" />
@@ -1326,10 +1344,36 @@ body::after {
       <p style="margin:0 0 10px;font-size:13.5px;color:#C7BFA9;">4장의 부적 중 마음이 가는 한 장을 고르면 오늘의 2027 기운이 열립니다.</p>
     </div>
     <div class="talisman-deck" id="talismanDeck">
-      <button type="button" class="talisman-pick-btn" data-slot="0"><span class="talisman-pick-icon">☀️</span><span class="talisman-pick-name">금빛 해 부적</span></button>
-      <button type="button" class="talisman-pick-btn" data-slot="1"><span class="talisman-pick-icon">🌙</span><span class="talisman-pick-name">초승달 부적</span></button>
-      <button type="button" class="talisman-pick-btn" data-slot="2"><span class="talisman-pick-icon">🌸</span><span class="talisman-pick-name">만개 매화 부적</span></button>
-      <button type="button" class="talisman-pick-btn" data-slot="3"><span class="talisman-pick-icon">🐉</span><span class="talisman-pick-name">청룡 수호 부적</span></button>
+      <button type="button" class="talisman-pick-btn real-bujeok" data-slot="0" aria-label="첫 번째 부적">
+        <svg viewBox="0 0 120 200" fill="none" stroke="#B42824" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="104" height="184" rx="4" stroke-width="2.5"/>
+          <circle cx="60" cy="42" r="18"/><circle cx="60" cy="42" r="6" fill="#B42824"/>
+          <path d="M60 60 L60 158 M34 86 L86 86 M28 114 Q60 96 92 114 M36 140 L84 140 M44 166 L76 166"/>
+          <path d="M40 20 L40 26 M80 20 L80 26 M24 62 L36 62 M84 62 L96 62"/>
+        </svg>
+      </button>
+      <button type="button" class="talisman-pick-btn real-bujeok" data-slot="1" aria-label="두 번째 부적">
+        <svg viewBox="0 0 120 200" fill="none" stroke="#B42824" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="104" height="184" rx="4" stroke-width="2.5"/>
+          <path d="M72 28 A22 22 0 1 0 72 64 A16 16 0 1 1 72 28 Z" fill="#B42824" stroke="none"/>
+          <path d="M32 78 C55 72, 65 98, 88 90 M30 108 L90 108 M60 72 L60 170 M36 134 C50 150, 70 150, 84 134 M42 164 L78 164"/>
+        </svg>
+      </button>
+      <button type="button" class="talisman-pick-btn real-bujeok" data-slot="2" aria-label="세 번째 부적">
+        <svg viewBox="0 0 120 200" fill="none" stroke="#B42824" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="104" height="184" rx="4" stroke-width="2.5"/>
+          <path d="M60 24 L42 52 L78 52 Z"/>
+          <path d="M32 70 L88 70 M60 52 L60 168 M34 96 Q60 116 86 96 M28 128 Q60 108 92 128 M40 154 L80 154"/>
+          <circle cx="36" cy="40" r="3" fill="#B42824"/><circle cx="84" cy="40" r="3" fill="#B42824"/>
+        </svg>
+      </button>
+      <button type="button" class="talisman-pick-btn real-bujeok" data-slot="3" aria-label="네 번째 부적">
+        <svg viewBox="0 0 120 200" fill="none" stroke="#B42824" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="104" height="184" rx="4" stroke-width="2.5"/>
+          <path d="M36 32 C60 22, 60 54, 84 44 C64 62, 42 54, 38 74 C60 66, 86 82, 60 102 C36 118, 86 132, 60 154 L60 174"/>
+          <path d="M30 88 L90 88 M34 142 L86 142"/>
+        </svg>
+      </button>
     </div>
     <div id="talismanCardArea" class="talisman-card"></div>
     <div class="share-bar" style="max-width:440px;margin:14px auto 0;">
@@ -2741,7 +2785,7 @@ function downloadFortuneCard(opts) {
     const area = document.getElementById("talismanCardArea");
     if (area) {
       area.innerHTML = `
-        <div style="font-size:12.5px;color:#E2BD63;font-weight:700;margin-bottom:8px;">내가 뽑은 부적 · ${TALISMAN_NAMES[Number(slotIdx) || 0]}</div>
+        <div style="font-size:12.5px;color:#E2BD63;font-weight:700;margin-bottom:8px;">내가 뽑은 오늘의 부적</div>
         <div class="talisman-seal">${t.grade}</div>
         <h3 style="margin:0 0 10px;font-size:20px;color:#FFF7E4;">${t.title}</h3>
         <p style="margin:0 0 16px;font-size:14.5px;line-height:1.7;color:#EAE4D7;">${t.msg}</p>
