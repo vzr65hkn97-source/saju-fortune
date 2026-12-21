@@ -1343,11 +1343,6 @@ body::after {
           <span class="lucky-badge">🛍️ 내 사주 기운에 맞춘 실생활 추천템</span>
           <h3 id="luckyHeadline">부족한 오행을 채워줄 개운템</h3>
         </div>
-                <div class="cat-tabs" role="tablist" aria-label="추천템 카테고리 선택">
-          <button type="button" class="cat-tab is-active" data-cat="life">🧻 생필품 (5)</button>
-          <button type="button" class="cat-tab" data-cat="tech">🔌 가전·리빙 (5)</button>
-          <button type="button" class="cat-tab" data-cat="decor">🌿 인테리어·소품 (5)</button>
-        </div>
         <div class="lucky-tabs" id="luckyTabs" role="tablist" aria-label="오행별 개운템 보기"></div>
         <div class="lucky-body">
           <div class="lucky-thumb">
@@ -1365,7 +1360,7 @@ body::after {
           </div>
         </div>
         <div class="lucky-all-wrap">
-          <p class="lucky-all-title">🛍️ 카테고리별 실속 추천 5가지</p>
+          <p class="lucky-all-title">✨ 오늘의 오행 소품 5선</p>
           <div class="lucky-all-grid" id="luckyAllGrid"></div>
         </div>
         <p class="lucky-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -2099,7 +2094,7 @@ const CATEGORY_CATALOG = {
   }
 };
 
-let currentPartnerCategory = "life";
+let currentPartnerCategory = "decor";
 
 function applyCategoryCatalog(cat) {
   currentPartnerCategory = cat;
@@ -2430,7 +2425,7 @@ function downloadFortuneCard(opts) {
       petType = "cat";
       catBtn.classList.add("is-active");
       dogBtn.classList.remove("is-active");
-      applyCategoryCatalog("life");
+      applyCategoryCatalog("decor");
   renderPetFortune();
     });
     dogBtn.addEventListener("click", () => {
