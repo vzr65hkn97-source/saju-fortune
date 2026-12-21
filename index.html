@@ -1145,6 +1145,38 @@ body::after {
     .pet-result-section strong { color: #F5D78A; display: block; margin-bottom: 4px; }
     .hidden-panel { display: none !important; }
 
+  
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    @media (max-width: 640px) {
+      .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .talisman-card {
+      max-width: 440px;
+      margin: 14px auto 0;
+      padding: 26px 22px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(185,56,54,0.22), rgba(16,20,38,0.96));
+      border: 2px solid rgba(226,189,99,0.65);
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+    }
+    .talisman-seal {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: #B93836;
+      border: 1.5px solid #F5D78A;
+      color: #FFF7E4;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="운명서당 · 2027 정미년 무료 사주 & 반려동물 운세" />
@@ -1217,10 +1249,58 @@ body::after {
     </div>
   </section>
 
-    <div class="mode-switch" role="tablist" aria-label="운세 모드 선택">
-    <button type="button" class="mode-btn is-active" id="modeHumanBtn" role="tab" aria-selected="true">🔮 2027 사람 사주</button>
-    <button type="button" class="mode-btn" id="modePetBtn" role="tab" aria-selected="false">🐾 반려동물 2027 운세</button>
+    <div class="mode-switch" role="tablist" aria-label="운세 메뉴 선택">
+    <button type="button" class="mode-btn is-active" id="modeHumanBtn" role="tab" aria-selected="true">🔮 2027 사주</button>
+    <button type="button" class="mode-btn" id="modeCompatBtn" role="tab" aria-selected="false">💞 2027 궁합</button>
+    <button type="button" class="mode-btn" id="modePetBtn" role="tab" aria-selected="false">🐾 반려동물</button>
+    <button type="button" class="mode-btn" id="modeTalismanBtn" role="tab" aria-selected="false">🎴 오늘의 부적</button>
   </div>
+  <section id="compatPanel" class="pet-grid hidden-panel" aria-label="2027 커플·친구 궁합">
+    <div class="pet-card-box">
+      <h2 style="margin:0 0 14px;font-size:18px;color:#FFF7E4;">💞 2027 궁합 보기</h2>
+      <div style="margin-bottom:12px;">
+        <div style="font-size:12.5px;color:#C7BFA9;margin-bottom:6px;">두 분의 관계</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="mode-btn is-active" id="compatLoveBtn" style="padding:10px;font-size:13px;">💑 연인·부부</button>
+          <button type="button" class="mode-btn" id="compatFriendBtn" style="padding:10px;font-size:13px;">👯 친구·동료</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="compatName1" style="display:block;font-size:12px;color:#C7BFA9;margin-bottom:4px;">내 이름 & 생년월일</label>
+        <input id="compatName1" type="text" placeholder="예: 나희" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;margin-bottom:6px;" />
+        <input id="compatBirth1" type="date" value="1996-05-15" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label for="compatName2" style="display:block;font-size:12px;color:#C7BFA9;margin-bottom:4px;">상대방 이름 & 생년월일</label>
+        <input id="compatName2" type="text" placeholder="예: 상대방" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;margin-bottom:6px;" />
+        <input id="compatBirth2" type="date" value="1995-09-20" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;" />
+      </div>
+      <button type="button" id="compatAnalyzeBtn" class="save-img-btn" style="width:100%;padding:13px;">💞 2027 궁합 점수 보기</button>
+    </div>
+    <div class="pet-card-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <h2 id="compatTitle" style="margin:0;font-size:20px;color:#FFF7E4;">💞 두 분의 2027 궁합</h2>
+        <span id="compatScoreBadge" style="padding:5px 12px;border-radius:999px;background:rgba(226,189,99,0.22);border:1px solid #E2BD63;color:#F5D78A;font-size:14px;font-weight:800;">94점</span>
+      </div>
+      <div id="compatBody"></div>
+      <div class="share-bar">
+        <button type="button" class="share-link-btn" id="shareCompatBtn">📤 상대방한테 궁합 결과 공유하기</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="talismanPanel" class="pet-card-box hidden-panel" aria-label="오늘의 부적" style="margin-bottom:20px;">
+    <div style="text-align:center;">
+      <h2 style="margin:0 0 6px;font-size:21px;color:#FFF7E4;">🎴 하루 한 번, 오늘의 2027 운세 부적</h2>
+      <p style="margin:0 0 14px;font-size:13.5px;color:#C7BFA9;">오늘 나에게 들어오는 기운과 행운 포인트를 하루 한 장 뽑아보세요.</p>
+      <button type="button" id="drawTalismanBtn" class="save-img-btn" style="padding:13px 26px;font-size:15px;">✨ 오늘의 부적 뽑기</button>
+    </div>
+    <div id="talismanCardArea" class="talisman-card"></div>
+    <div class="share-bar" style="max-width:440px;margin:14px auto 0;">
+      <button type="button" class="share-link-btn" id="shareTalismanBtn">📤 오늘의 부적 친구한테 공유하기</button>
+    </div>
+  </section>
+
   <section id="petPanel" class="pet-grid hidden-panel" aria-label="반려동물 2027 운세">
     <div class="pet-card-box">
       <h2 style="margin:0 0 14px;font-size:18px;color:#FFF7E4;">🐾 우리 아이 정보 입력</h2>
@@ -2499,6 +2579,130 @@ function downloadFortuneCard(opts) {
   });
 })();
 
+
+
+
+// ===== 4-Tab Menu Switching + Compat & Talisman Logic =====
+(function initFourTabs() {
+  const btns = {
+    human: document.getElementById("modeHumanBtn"),
+    compat: document.getElementById("modeCompatBtn"),
+    pet: document.getElementById("modePetBtn"),
+    talisman: document.getElementById("modeTalismanBtn")
+  };
+  const panels = {
+    human: document.querySelector(".main-grid"),
+    compat: document.getElementById("compatPanel"),
+    pet: document.getElementById("petPanel"),
+    talisman: document.getElementById("talismanPanel")
+  };
+  function switchTab(activeKey) {
+    Object.keys(btns).forEach((k) => {
+      btns[k]?.classList.toggle("is-active", k === activeKey);
+      btns[k]?.setAttribute("aria-selected", k === activeKey ? "true" : "false");
+    });
+    Object.keys(panels).forEach((k) => {
+      panels[k]?.classList.toggle("hidden-panel", k !== activeKey);
+    });
+  }
+  Object.keys(btns).forEach((k) => {
+    btns[k]?.addEventListener("click", () => switchTab(k));
+  });
+
+  // Compat Logic
+  let compatType = "love";
+  const loveBtn = document.getElementById("compatLoveBtn");
+  const friendBtn = document.getElementById("compatFriendBtn");
+  loveBtn?.addEventListener("click", () => {
+    compatType = "love";
+    loveBtn.classList.add("is-active");
+    friendBtn?.classList.remove("is-active");
+    renderCompat();
+  });
+  friendBtn?.addEventListener("click", () => {
+    compatType = "friend";
+    friendBtn.classList.add("is-active");
+    loveBtn?.classList.remove("is-active");
+    renderCompat();
+  });
+
+  function renderCompat() {
+    const n1 = (document.getElementById("compatName1")?.value || "").trim() || "나";
+    const n2 = (document.getElementById("compatName2")?.value || "").trim() || "상대방";
+    const b1 = document.getElementById("compatBirth1")?.value || "1996-05-15";
+    const b2 = document.getElementById("compatBirth2")?.value || "1995-09-20";
+    const s1 = b1.split("-").reduce((a, b) => a + Number(b || 0), 0);
+    const s2 = b2.split("-").reduce((a, b) => a + Number(b || 0), 0);
+    const score = 82 + ((s1 * 7 + s2 * 13) % 17); // 82~98점
+    const synList = [
+      `${n1}님의 따뜻한 추진력과 ${n2}님의 차분한 현실 감각이 만나 서로의 빈틈을 딱 메워주는 <b>상호 보완형 궁합</b>이에요.`,
+      `둘이 함께 있을 때 정미년의 불·흙 기운이 시너지를 내서, 혼자일 때보다 <b>결단력과 금전 흐름이 2배</b>로 좋아지는 조합입니다.`,
+      `말하지 않아도 눈빛으로 기분을 먼저 알아채는 편이라, 사소한 오해만 하루 넘기지 않고 바로 풀면 오래갈수록 단단해져요.`
+    ];
+    const bestMonth = ["5월 · 10월", "3월 · 9월", "6월 · 11월", "4월 · 12월"][(s1 + s2) % 4];
+    const cautionTip = compatType === "love"
+      ? "7월·8월 무더위 시즌엔 둘 다 예민해질 수 있으니, 중요한 약속이나 큰 지출 결정은 하루만 여유 두고 대화해 보세요."
+      : "가까울수록 서운한 점을 속으로만 쌓아두기 쉬우니, 작은 고마움도 말로 표현할 때 인연이 더 길게 이어집니다.";
+
+    document.getElementById("compatTitle").textContent = `💞 ${n1} × ${n2} 2027 궁합`;
+    document.getElementById("compatScoreBadge").textContent = `${score}점`;
+    document.getElementById("compatBody").innerHTML = `
+      <div class="pet-result-section"><strong>✨ 2027 두 사람의 케미</strong>${synList[(s1 + s2) % synList.length]}</div>
+      <div class="pet-result-section"><strong>📆 2027 가장 좋은 달</strong><b>${bestMonth}</b>에 함께 움직이거나 중요한 계획을 세우면 좋은 소식이 따라옵니다.</div>
+      <div class="pet-result-section"><strong>💡 관계 유지 팁</strong>${cautionTip}</div>
+    `;
+    window._lastCompat = { n1, n2, score };
+  }
+  document.getElementById("compatAnalyzeBtn")?.addEventListener("click", renderCompat);
+  renderCompat();
+
+  document.getElementById("shareCompatBtn")?.addEventListener("click", async () => {
+    const c = window._lastCompat || { n1: "우리", n2: "상대방", score: 92 };
+    const text = `2027 운명서당에서 우리 궁합 봐봤는데 ${c.score}점 나옴!! 💞 너도 생일 넣고 봐봐\nhttps://vzr65hkn97-source.github.io/saju-fortune/`;
+    if (navigator.share) { try { await navigator.share({ title: "운명서당 2027 궁합", text }); return; } catch {} }
+    try { await navigator.clipboard.writeText(text); } catch {}
+    const b = document.getElementById("shareCompatBtn");
+    if (b) { const o = b.textContent; b.textContent = "✅ 복사 완료! 카톡에 붙여넣기 하세요"; setTimeout(() => { b.textContent = o; }, 2200); }
+  });
+
+  // Talisman Logic
+  const TALISMANS = [
+    { grade: "🌟 대길 (大吉)", title: "귀인이 문을 두드리는 날", msg: "생각지도 못한 연락이나 기분 좋은 제안이 들어오기 쉬운 날이에요. 망설이던 일에 가볍게 첫 발을 떼 보세요.", color: "골드 · 아이보리", item: "따뜻한 차 한 잔" },
+    { grade: "🍀 길 (吉)", title: "재물이 차곡차곡 모이는 날", msg: "충동적인 소비만 살짝 피하면 작은 행운이나 알뜰한 이득이 따라옵니다. 지갑·책상 정리를 하면 복이 더 잘 붙어요.", color: "포레스트 그린", item: "민트·녹차" },
+    { grade: "🔥 상승운", title: "매력과 존재감이 빛나는 날", msg: "내 말과 표정에 힘이 실리는 하루입니다. 미뤄뒀던 대화나 연락을 먼저 건네면 좋은 반응이 돌아와요.", color: "코랄 · 버건디", item: "좋아하는 향수" },
+    { grade: "🌙 평온운", title: "마음을 비우면 길이 열리는 날", msg: "서두르기보다 한 템포 쉬어갈수록 실수가 줄고 좋은 아이디어가 떠오릅니다. 일찍 쉬며 컨디션을 챙겨보세요.", color: "딥 네이비 · 실버", item: "미지근한 물 한 컵" }
+  ];
+  function renderTalisman(forceRandom) {
+    const today = new Date().toISOString().slice(0, 10);
+    let idx = Number(today.replace(/-/g, "")) % TALISMANS.length;
+    if (forceRandom) idx = Math.floor(Math.random() * TALISMANS.length);
+    const t = TALISMANS[idx];
+    const area = document.getElementById("talismanCardArea");
+    if (area) {
+      area.innerHTML = `
+        <div class="talisman-seal">${t.grade}</div>
+        <h3 style="margin:0 0 10px;font-size:20px;color:#FFF7E4;">${t.title}</h3>
+        <p style="margin:0 0 16px;font-size:14.5px;line-height:1.7;color:#EAE4D7;">${t.msg}</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:#F5D78A;">
+          <span style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);">🎨 행운 컬러: ${t.color}</span>
+          <span style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);">✨ 오늘의 팁: ${t.item}</span>
+        </div>
+      `;
+    }
+    window._lastTalisman = t;
+  }
+  document.getElementById("drawTalismanBtn")?.addEventListener("click", () => renderTalisman(true));
+  renderTalisman(false);
+
+  document.getElementById("shareTalismanBtn")?.addEventListener("click", async () => {
+    const t = window._lastTalisman || TALISMANS[0];
+    const text = `오늘 운명서당 부적 뽑았는데 [${t.grade}] ${t.title} 나왔어! 🎴 너도 오늘 운세 뽑아봐\nhttps://vzr65hkn97-source.github.io/saju-fortune/`;
+    if (navigator.share) { try { await navigator.share({ title: "운명서당 오늘의 부적", text }); return; } catch {} }
+    try { await navigator.clipboard.writeText(text); } catch {}
+    const b = document.getElementById("shareTalismanBtn");
+    if (b) { const o = b.textContent; b.textContent = "✅ 복사 완료! 카톡에 붙여넣기 하세요"; setTimeout(() => { b.textContent = o; }, 2200); }
+  });
+})();
 
 </script>
 </body>
