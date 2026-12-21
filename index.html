@@ -582,26 +582,27 @@ body::after {
   letter-spacing: -0.02em;
   color: #F7EFD8;
   text-shadow: 0 0 14px rgba(226, 189, 99, 0.25);
+  word-break: keep-all;
 }
-.lucky-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+.lucky-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 14px; }
 .lucky-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-height: 44px;
-  padding: 4px 12px 4px 5px;
+  padding: 4px 9px 4px 5px;
   border-radius: 999px;
   border: 1px solid rgba(226, 189, 99, 0.3);
   background: rgba(255, 255, 255, 0.05);
   color: var(--ink);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
 }
 .lucky-tab img {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid rgba(226, 189, 99, 0.45);
@@ -633,7 +634,7 @@ body::after {
 .lucky-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .lucky-for { margin: 0; font-size: 12.5px; font-weight: 800; color: #F7B6A9; letter-spacing: -0.01em; }
 .lucky-title { margin: 0; font-family: 'Hahmlet', serif; font-size: 17px; line-height: 1.4; letter-spacing: -0.01em; color: #F7EFD8; }
-.lucky-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.lucky-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
 .lucky-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .lucky-chip {
   font-size: 12px;
@@ -709,8 +710,9 @@ body::after {
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: #F7EFD8;
+  word-break: keep-all;
 }
-.bokchae-head p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #E9E2D2; }
+.bokchae-head p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #E9E2D2; word-break: keep-all; }
 .bokchae-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .btn-bokchae {
   flex: 1 1 150px;
@@ -750,7 +752,7 @@ body::after {
   letter-spacing: -0.01em;
 }
 .bokchae-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.bokchae-steps li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.bokchae-steps li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
 .step-num {
   flex: 0 0 auto;
   width: 20px;
