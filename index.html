@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>운명서당 · 사주팔자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<style>
+/*
+  Three things this page could be:
+  1. 붉은 인주가 찍힌 한지 만세력 서책 (hanji ivory #FBF7F0, sumi ink #1C1917, cinnabar red #B8382C)
+  2. 자정의 천문관 성좌판 (obsidian indigo #0D111C, antique gold #D4AF37)
+  3. 옻칠 자개 사주함 (lacquer black, mother-of-pearl)
+
+  Chosen look: 한지 만세력 서책 (light) / 자정의 천문관 (dark).
+  Warm hanji paper ground, classical Hahmlet serif headings, sumi-ink borders,
+  cinnabar stamp seals, and five-element (목화토금수) natural mineral pigments.
+*/
+:root {
+  --bg: #F7F3EA;
+  --surface: #FFFDF8;
+  --surface-2: #F0EAE0;
+  --ink: #1C1917;
+  --ink-muted: #6B635B;
+  --border: #DFD6C7;
+  --seal: #B8382C;
+  --seal-soft: rgba(184, 56, 44, 0.1);
+  --gold: #9A7228;
+  --gold-soft: rgba(154, 114, 40, 0.12);
+
+  --wood: #2E7D5B;
+  --fire: #C84336;
+  --earth: #B8862D;
+  --metal: #5C6672;
+  --water: #2B5B84;
+
+  --radius: 14px;
+  --shadow: 0 2px 12px rgba(28, 25, 23, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --surface: #191D25;
+    --surface-2: #222733;
+    --ink: #F2EDE4;
+    --ink-muted: #9E9689;
+    --border: #2C3240;
+    --seal: #E05A4E;
+    --seal-soft: rgba(224, 90, 78, 0.16);
+    --gold: #D4AF5A;
+    --gold-soft: rgba(212, 175, 90, 0.14);
+
+    --wood: #47A87D;
+    --fire: #E86558;
+    --earth: #D9A74A;
+    --metal: #9BA5B4;
+    --water: #4E8EC4;
+
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seal-mark {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--seal);
+  color: var(--seal);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: 'Hahmlet', serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  background: var(--seal-soft);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.owner-badge {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.owner-badge:active { transform: scale(0.97); }
+
+/* Layout grid on wide screens */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 780px) {
+  .main-grid {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel-title {
+  margin: 0 0 14px;
+  font-family: 'Hahmlet', serif;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Form */
+.field { margin-bottom: 13px; }
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink-muted);
+}
+
+.input, .select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.input:focus, .select:focus {
+  border-color: var(--seal);
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.seg-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 11px;
+  background: var(--seal);
+  color: #fff;
+  font-family: 'Hahmlet', serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: transform 0.12s ease;
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+/* Pillars (사주 원국 4기둥) */
+.pillars-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.pillars-head h2 {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 19px;
+}
+
+.pillars-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pillar-col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 10px 6px;
+  text-align: center;
+  min-width: 0;
+}
+
+.pillar-col.day-master {
+  border-color: var(--seal);
+  background: var(--seal-soft);
+}
+
+.pillar-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.hanja-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.glyph-tile {
+  border-radius: 9px;
+  padding: 8px 4px;
+  color: #fff;
+  font-family: 'Hahmlet', serif;
+}
+
+.glyph-tile.empty {
+  background: var(--surface-2);
+  color: var(--ink-muted);
+}
+
+.glyph-hanja {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.glyph-ko {
+  font-size: 12px;
+  opacity: 0.92;
+  margin-top: 2px;
+  font-family: 'Pretendard', sans-serif;
+}
+
+.pillar-ten {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.el-wood { background: var(--wood); }
+.el-fire { background: var(--fire); }
+.el-earth { background: var(--earth); }
+.el-metal { background: var(--metal); }
+.el-water { background: var(--water); }
+
+/* Five elements bar */
+.oheng-wrap {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.oheng-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-2);
+  margin: 8px 0 10px;
+}
+
+.oheng-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+}
+
+.oheng-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Analysis cards */
+.section-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.section-block h3 {
+  margin: 0 0 8px;
+  font-family: 'Hahmlet', serif;
+  font-size: 16px;
+}
+
+.section-block p {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* Monetization: Premium Paywall */
+.premium-box {
+  margin-top: 18px;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--gold-soft);
+  padding: 16px;
+  position: relative;
+}
+
+.premium-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.premium-head h3 {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.price-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.blur-preview {
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.72;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.pay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-gold {
+  flex: 1 1 180px;
+  min-height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-outline {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Affiliate / Ad slots */
+.partner-card {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.partner-info strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.partner-info span {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.partner-link {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.ad-slot {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: var(--bg);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+@media (min-width: 600px) {
+  .modal-backdrop { align-items: center; }
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.modal h3 {
+  margin: 0 0 8px;
+  font-family: 'Hahmlet', serif;
+  font-size: 18px;
+}
+
+.modal p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.rev-stat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rev-box {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.rev-box small { display: block; font-size: 11.5px; color: var(--ink-muted); }
+.rev-box strong { font-family: 'JetBrains Mono', monospace; font-size: 16px; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <div class="seal-mark">운명<br>서당</div>
+      <div class="brand-text">
+        <h1>운명서당 · 사주팔자</h1>
+        <p>정통 만세력 원국 &amp; 오행·운세 분석</p>
+      </div>
+    </div>
+    <button class="owner-badge" id="openRevenueBtn" type="button">수익 설정 · 통계</button>
+  </header>
+
+  <div class="main-grid">
+    <!-- Left: Input Form -->
+    <section class="panel">
+      <h2 class="panel-title">생년월일시 입력</h2>
+
+      <div class="field">
+        <label for="nameInput">이름 (선택)</label>
+        <input class="input" id="nameInput" type="text" value="" placeholder="이름 입력 (선택)">
+      </div>
+
+      <div class="field">
+        <label>성별</label>
+        <div class="seg" id="genderSeg">
+          <button type="button" class="seg-btn active" data-val="female">여성</button>
+          <button type="button" class="seg-btn" data-val="male">남성</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="birthDate">생년월일 (양력 기준)</label>
+        <input class="input" id="birthDate" type="date" value="1998-01-01" min="1920-01-01" max="2035-12-31">
+      </div>
+
+      <div class="field">
+        <label for="birthHour">태어난 시간 (12시진)</label>
+        <select class="select" id="birthHour">
+          <option value="-1">시간 모름 (삼주 풀이)</option>
+          <option value="0">자시 (23:30 ~ 01:29)</option>
+          <option value="1">축시 (01:30 ~ 03:29)</option>
+          <option value="2">인시 (03:30 ~ 05:29)</option>
+          <option value="3">묘시 (05:30 ~ 07:29)</option>
+          <option value="4">진시 (07:30 ~ 09:29)</option>
+          <option value="5">사시 (09:30 ~ 11:29)</option>
+          <option value="6">오시 (11:30 ~ 13:29)</option>
+          <option value="7">미시 (13:30 ~ 15:29)</option>
+          <option value="8">신시 (15:30 ~ 17:29)</option>
+          <option value="9">유시 (17:30 ~ 19:29)</option>
+          <option value="10">술시 (19:30 ~ 21:29)</option>
+          <option value="11">해시 (21:30 ~ 23:29)</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" id="analyzeBtn" type="button">사주 풀이 보기</button>
+    </section>
+
+    <!-- Right: Result -->
+    <section class="panel" id="resultPanel">
+      <div class="pillars-head">
+        <h2 id="resultTitle">나희님의 사주 원국</h2>
+        <span class="pillars-sub" id="resultMeta"></span>
+      </div>
+
+      <div class="pillars-grid" id="pillarsGrid"></div>
+
+      <div class="oheng-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+          <strong>오행(五行) 분포</strong>
+          <span id="ohengSummary" style="color:var(--ink-muted);"></span>
+        </div>
+        <div class="oheng-bar" id="ohengBar"></div>
+        <div class="oheng-legend" id="ohengLegend"></div>
+      </div>
+
+      <div class="section-block" id="freeAnalysis"></div>
+
+      <!-- Monetization 1: Premium Paywall -->
+      <div class="premium-box" id="premiumBox">
+        <div class="premium-head">
+          <h3>💎 심층 프리미엄 리포트</h3>
+          <span class="price-pill" id="priceBadge">₩990</span>
+        </div>
+
+        <div id="lockedView">
+          <div class="blur-preview">
+            <strong>2027년 정미년(丁未年) 월별 대운 · 재물 흐름</strong><br>
+            상반기 3~5월은 귀인의 도움으로 계약·결실이 뚜렷하며, 하반기에는 지출 관리와 건강 밸런스에 집중하면 큰 재물이 모이는 흐름입니다. 배우자궁과의 합(合) 기운으로...
+          </div>
+          <div class="pay-actions">
+            <button class="btn-gold" id="payBtn" type="button">990원 결제하고 자세히 보기</button>
+            <button class="btn-outline" id="demoUnlockBtn" type="button">체험용 잠금해제</button>
+          </div>
+        </div>
+
+        <div id="unlockedView" class="hidden"></div>
+      </div>
+
+      <!-- Monetization 2: Dynamic Affiliate Slot -->
+      <div class="partner-card" id="partnerCard">
+        <div class="partner-info">
+          <strong id="partnerTitle">개운 아이템 추천</strong>
+          <span id="partnerDesc">부족한 오행을 채워주는 데일리 소품</span>
+        </div>
+        <a class="partner-link" id="partnerLink" href="#" target="_blank" rel="noopener">추천 보기</a>
+      </div>
+
+      <!-- Monetization 3: Ad Slot -->
+      <div class="ad-slot">
+        광고 배너 영역 (외부 배포 시 Google AdSense / Kakao AdFit 스크립트 삽입 위치)
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Payment / Revenue Modal -->
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3 id="modalTitle">프리미엄 사주 결제</h3>
+    <p id="modalDesc">외부 배포 시 토스페이먼츠 / 포트원(PortOne) / 카카오페이 결제창이 연결되는 구간입니다.</p>
+    <div id="modalBody"></div>
+    <div class="pay-actions" style="margin-top:14px;">
+      <button class="btn-gold" id="modalConfirmBtn" type="button">결제 완료 처리 (테스트)</button>
+      <button class="btn-outline" id="modalCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// 수익화 설정 (외부 호스팅 배포 시 본인 키/링크로 교체하세요)
+// =========================================================
+const MONETIZATION_CONFIG = {
+  priceKRW: 990,
+  // 포트원(PortOne) / 토스페이먼츠 연동용 상점 ID (외부 웹 배포 시 사용)
+  portOneStoreId: "",
+  portOneChannelKey: "",
+  // 제휴 마케팅(쿠팡 파트너스 등) 오행별 추천 링크
+  partnerLinks: {
+    목: { title: "🌿 목(木) 기운 보충 · 우드 디퓨저/반려식물", desc: "성장과 창의력을 돕는 원목·그린 아이템", url: "https://www.coupang.com/np/search?q=원목+인센스+홀더" },
+    화: { title: "🔥 화(火) 기운 보충 · 아로마 캔들/레드 소품", desc: "열정과 인연을 밝히는 따뜻한 조명·향기", url: "https://www.coupang.com/np/search?q=우드윅+캔들" },
+    토: { title: "⛰️ 토(土) 기운 보충 · 도자기 머그/베이지 소품", desc: "재물과 안정을 다져주는 흙·세라믹 아이템", url: "https://www.coupang.com/np/search?q=도자기+머그컵+세트" },
+    금: { title: "✨ 금(金) 기운 보충 · 실버/골드 액세서리", desc: "결단력과 재물운을 모으는 메탈 포인트", url: "https://www.coupang.com/np/search?q=실버+반지+데일리" },
+    수: { title: "💧 수(水) 기운 보충 · 아쿠아마린/가습·무드등", desc: "지혜와 유연한 흐름을 돕는 블루·물 소품", url: "https://www.coupang.com/np/search?q=아쿠아마린+팔찌" }
+  }
+};
+
+// =========================================================
+// 정통 만세력 계산 엔진 (천간·지지·절기·오호둔월·오서둔시)
+// =========================================================
+const STEMS = [
+  { ko: "갑", hanja: "甲", el: "목", yy: "양" },
+  { ko: "을", hanja: "乙", el: "목", yy: "음" },
+  { ko: "병", hanja: "丙", el: "화", yy: "양" },
+  { ko: "정", hanja: "丁", el: "화", yy: "음" },
+  { ko: "무", hanja: "戊", el: "토", yy: "양" },
+  { ko: "기", hanja: "己", el: "토", yy: "음" },
+  { ko: "경", hanja: "庚", el: "금", yy: "양" },
+  { ko: "신", hanja: "辛", el: "금", yy: "음" },
+  { ko: "임", hanja: "壬", el: "수", yy: "양" },
+  { ko: "계", hanja: "癸", el: "수", yy: "음" }
+];
+
+const BRANCHES = [
+  { ko: "자", hanja: "子", el: "수", animal: "쥐" },
+  { ko: "축", hanja: "丑", el: "토", animal: "소" },
+  { ko: "인", hanja: "寅", el: "목", animal: "호랑이" },
+  { ko: "묘", hanja: "卯", el: "목", animal: "토끼" },
+  { ko: "진", hanja: "辰", el: "토", animal: "용" },
+  { ko: "사", hanja: "巳", el: "화", animal: "뱀" },
+  { ko: "오", hanja: "午", el: "화", animal: "말" },
+  { ko: "미", hanja: "未", el: "토", animal: "양" },
+  { ko: "신", hanja: "申", el: "금", animal: "원숭이" },
+  { ko: "유", hanja: "酉", el: "금", animal: "닭" },
+  { ko: "술", hanja: "戌", el: "토", animal: "개" },
+  { ko: "해", hanja: "亥", el: "수", animal: "돼지" }
+];
+
+const EL_CLASS = { 목: "el-wood", 화: "el-fire", 토: "el-earth", 금: "el-metal", 수: "el-water" };
+const EL_COLOR = { 목: "var(--wood)", 화: "var(--fire)", 토: "var(--earth)", 금: "var(--metal)", 수: "var(--water)" };
+const EL_ORDER = ["목", "화", "토", "금", "수"];
+
+// 12절기 근사 일자 (월주 전환점: 입춘~소한)
+// [월(1~12), 일, 지지인덱스(인=2..축=1), 사주월순서(0=인월..11=축월)]
+const SOLAR_TERMS = [
+  { m: 2, d: 4, b: 2, order: 0 },   // 입춘 -> 인월
+  { m: 3, d: 6, b: 3, order: 1 },   // 경칩 -> 묘월
+  { m: 4, d: 5, b: 4, order: 2 },   // 청명 -> 진월
+  { m: 5, d: 5, b: 5, order: 3 },   // 입하 -> 사월
+  { m: 6, d: 6, b: 6, order: 4 },   // 망종 -> 오월
+  { m: 7, d: 7, b: 7, order: 5 },   // 소서 -> 미월
+  { m: 8, d: 7, b: 8, order: 6 },   // 입추 -> 신월
+  { m: 9, d: 8, b: 9, order: 7 },   // 백로 -> 유월
+  { m: 10, d: 8, b: 10, order: 8 }, // 한로 -> 술월
+  { m: 11, d: 7, b: 11, order: 9 }, // 입동 -> 해월
+  { m: 12, d: 7, b: 0, order: 10 }, // 대설 -> 자월
+  { m: 1, d: 6, b: 1, order: 11 }   // 소한 -> 축월
+];
+
+function getSajuYear(y, m, d) {
+  // 입춘(2/4) 이전이면 전년도로 계산
+  if (m < 2 || (m === 2 && d < 4)) return y - 1;
+  return y;
+}
+
+function getYearPillar(sajuYear) {
+  const s = ((sajuYear - 4) % 10 + 10) % 10;
+  const b = ((sajuYear - 4) % 12 + 12) % 12;
+  return { s, b };
+}
+
+function getMonthPillar(y, m, d, yearStem) {
+  // 현재 날짜가 속한 절기 월 찾기
+  const mmdd = m * 100 + d;
+  let termOrder = 10; // 기본 자월(12월 대설~1월 소한 전)
+  let branchIdx = 0;
+
+  if (mmdd >= 106 && mmdd < 204) { termOrder = 11; branchIdx = 1; }
+  else {
+    for (let i = 0; i < 11; i++) {
+      const cur = SOLAR_TERMS[i];
+      const next = SOLAR_TERMS[i + 1];
+      const curVal = cur.m * 100 + cur.d;
+      const nextVal = next.m * 100 + next.d;
+      if (i === 10) {
+        if (mmdd >= curVal) { termOrder = cur.order; branchIdx = cur.b; }
+      } else if (mmdd >= curVal && mmdd < nextVal) {
+        termOrder = cur.order;
+        branchIdx = cur.b;
+        break;
+      }
+    }
+  }
+  // 오호둔월법: 갑기년 병인월(2), 을경년 무인월(4), 병신년 경인월(6), 정임년 임인월(8), 무계년 갑인월(0)
+  const startStem = [2, 4, 6, 8, 0][yearStem % 5];
+  const s = (startStem + termOrder) % 10;
+  return { s, b: branchIdx };
+}
+
+function getDayPillar(y, m, d) {
+  // 기준일: 2000-01-01 = 무오일(戊午, 60갑자 index 54)
+  const ref = Date.UTC(2000, 0, 1);
+  const target = Date.UTC(y, m - 1, d);
+  const diffDays = Math.round((target - ref) / 86400000);
+  const idx = ((54 + diffDays) % 60 + 60) % 60;
+  return { s: idx % 10, b: idx % 12 };
+}
+
+function getHourPillar(dayStem, hourBranch) {
+  if (hourBranch < 0) return null;
+  // 오서둔시법: 갑기일 갑자시(0), 을경일 병자시(2), 병신일 무자시(4), 정임일 경자시(6), 무계일 임자시(8)
+  const startStem = [0, 2, 4, 6, 8][dayStem % 5];
+  const s = (startStem + hourBranch) % 10;
+  return { s, b: hourBranch };
+}
+
+// 십성 계산 (일간 기준)
+function getTenGod(dayStem, targetEl, targetYY) {
+  const dayEl = STEMS[dayStem].el;
+  const dayYY = STEMS[dayStem].yy;
+  const sameYY = dayYY === targetYY;
+  const idxDay = EL_ORDER.indexOf(dayEl);
+  const idxTgt = EL_ORDER.indexOf(targetEl);
+  const diff = (idxTgt - idxDay + 5) % 5;
+  if (diff === 0) return sameYY ? "비견" : "겁재";
+  if (diff === 1) return sameYY ? "식신" : "상관";
+  if (diff === 2) return sameYY ? "편재" : "정재";
+  if (diff === 3) return sameYY ? "편관" : "정관";
+  return sameYY ? "편인" : "정인";
+}
+
+// 일간별 해석 데이터
+const DAY_MASTER_TRAITS = {
+  갑: { title: "우뚝 솟은 큰 나무 (갑목)", keywords: ["추진력", "리더십", "자존심"], desc: "곧게 뻗는 거목처럼 목표가 정해지면 거침없이 밀고 나가는 기질입니다. 남 밑에 있기보다 주도적으로 판을 짜는 자리에서 빛납니다.", wealth: "큰 판을 벌여 얻는 사업·프로젝트형 재물운이 강합니다. 단기 수익보다 중장기 자산 증식이 잘 맞습니다.", love: "솔직하고 직진하는 연애 스타일입니다. 상대의 자존심을 세워줄 때 관계가 오래 단단해집니다." },
+  을: { title: "유연하게 뻗는 덩굴·화초 (을목)", keywords: ["적응력", "섬세함", "실속"], desc: "어떤 환경에서도 뿌리를 내리는 강한 생존력과 부드러운 친화력을 지녔습니다. 겉은 온화하지만 속은 아주 단단합니다.", wealth: "꾸준히 쌓이는 안정적 재물과 인맥을 통한 수익 운이 좋습니다. 협업·콘텐츠·브랜딩에서 강점이 드러납니다.", love: "다정하고 배려심이 깊어 인기가 많습니다. 감정 기복을 말로 풀어내면 배우자운이 한층 안정됩니다." },
+  병: { title: "하늘을 밝히는 태양 (병화)", keywords: ["열정", "표현력", "화끈함"], desc: "어디서나 존재감이 뚜렷하고 주변을 밝히는 에너지가 있습니다. 뒤끝이 없고 솔직해 사람을 끌어모으는 매력이 큽니다.", wealth: "들어오는 만큼 쓰기도 화끈한 편이라, 자동저축·부동산 등 묶어두는 재테크가 재물을 지켜줍니다.", love: "표현이 풍부하고 로맨틱합니다. 내 페이스를 존중해 주는 차분한 상대와 균형이 잘 맞습니다." },
+  정: { title: "은은하게 타오르는 촛불 (정화)", keywords: ["집중력", "따뜻함", "감각"], desc: "겉으로 요란하지 않아도 내면의 열정과 예리한 직관이 뛰어납니다. 한 분야를 깊게 파고드는 장인 기질과 미적 감각이 강합니다.", wealth: "전문 기술, 기획, 디자인, 연구 등 자기만의 무기로 고소득을 만드는 흐름입니다.", love: "진심이 깊고 헌신적입니다. 마음을 열기까지 시간이 걸려도 한 번 정하면 끝까지 지키는 타입입니다." },
+  무: { title: "묵직한 큰 산 (무토)", keywords: ["신뢰감", "포용력", "뚝심"], desc: "태산처럼 흔들리지 않는 안정감으로 주변 사람들이 의지하는 중심축입니다. 한 번 결심하면 끝까지 책임지는 힘이 있습니다.", wealth: "부동산, 장기 투자, 큰 조직·자산 관리에서 두각을 나타냅니다. 묵직하게 쌓이는 대운형 재물입니다.", love: "든든하고 일관된 태도가 매력입니다. 표현을 조금만 더 자주 하면 연애 만족도가 크게 올라갑니다." },
+  기: { title: "만물을 키우는 비옥한 땅 (기토)", keywords: ["실용성", "세심함", "조율"], desc: "현실 감각이 뛰어나고 사람과 일을 매끄럽게 연결하는 재능이 있습니다. 실속을 챙기면서도 주변을 잘 살핍니다.", wealth: "현금 흐름 관리가 탁월하고 작은 기회도 수익으로 연결하는 알짜 재물운입니다.", love: "생활 밀착형 배려가 돋보입니다. 현실적인 안정감을 함께 설계할 수 있는 인연과 잘 맞습니다." },
+  경: { title: "단단하게 제련된 원석·칼날 (경금)", keywords: ["결단력", "정의감", "실행력"], desc: "옳고 그름이 분명하고 불필요한 군더더기 없이 핵심을 찌릅니다. 어려운 과제일수록 오히려 승부욕이 살아납니다.", wealth: "성과가 명확한 분야(금융·영업·법무·전문직)에서 큰 보상을 받습니다.", love: "겉은 무뚝뚝해 보여도 내 사람에겐 의리가 강합니다. 부드러운 말투만 더하면 완벽한 파트너입니다." },
+  신: { title: "정교하게 세공된 보석 (신금)", keywords: ["완벽주의", "안목", "품격"], desc: "예민하고 섬세한 안목으로 디테일을 놓치지 않습니다. 자기 관리가 철저하고 깔끔한 인상을 줍니다.", wealth: "브랜드 감각, 뷰티·패션·기획·정밀 분석 분야에서 높은 가치를 인정받습니다.", love: "취향과 기준이 뚜렷합니다. 서로의 영역과 품위를 지켜주는 세련된 관계에서 행복감을 느낍니다." },
+  임: { title: "깊고 넓은 바다 (임수)", keywords: ["지혜", "유연함", "큰그림"], desc: "생각의 스케일이 크고 임기응변과 통찰력이 뛰어납니다. 다양한 사람과 문화를 스펀지처럼 흡수합니다.", wealth: "유통, 무역, 플랫폼, 투자 등 돈의 흐름을 읽는 감각이 뛰어나 유동성 자산에 강합니다.", love: "자유롭고 깊은 대화가 통하는 상대를 원합니다. 속마음을 솔직히 공유할 때 신뢰가 깊어집니다." },
+  계: { title: "만물을 적시는 단비·시냇물 (계수)", keywords: ["총명함", "직관", "공감력"], desc: "머리가 빠르고 눈치가 백 단이며, 상대의 마음을 귀신같이 읽어내는 감수성이 있습니다. 조용히 판을 바꾸는 지략가형입니다.", wealth: "기획, 마케팅, 상담, 아이디어 산업에서 빛을 발합니다. 다방면의 수익 파이프라인을 만들기 좋습니다.", love: "다정하고 센스 있는 연애를 합니다. 상대의 말 한마디에 상처받지 않도록 마음의 여유를 챙기는 게 좋아요." }
+};
+
+// =========================================================
+// 상태 관리 (localStorage 기반 수익 통계 + 잠금 상태)
+// =========================================================
+const LS_UNLOCK_KEY = "saju_unlocked_reports";
+const LS_STATS_KEY = "saju_revenue_stats";
+
+function getStats() {
+  try {
+    return JSON.parse(localStorage.getItem(LS_STATS_KEY) || '{"views":0,"paid":0,"revenue":0}');
+  } catch { return { views: 0, paid: 0, revenue: 0 }; }
+}
+function saveStats(st) {
+  localStorage.setItem(LS_STATS_KEY, JSON.stringify(st));
+}
+function isUnlocked(sig) {
+  try {
+    const map = JSON.parse(localStorage.getItem(LS_UNLOCK_KEY) || "{}");
+    return !!map[sig];
+  } catch { return false; }
+}
+function setUnlocked(sig) {
+  try {
+    const map = JSON.parse(localStorage.getItem(LS_UNLOCK_KEY) || "{}");
+    map[sig] = true;
+    localStorage.setItem(LS_UNLOCK_KEY, JSON.stringify(map));
+  } catch {}
+}
+
+let currentGender = "female";
+let currentSignature = "";
+
+document.querySelectorAll("#genderSeg .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#genderSeg .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentGender = btn.dataset.val;
+    runAnalysis(false);
+  });
+});
+
+function runAnalysis(countView = true) {
+  const name = (document.getElementById("nameInput").value || "방문자").trim();
+  const dateStr = document.getElementById("birthDate").value;
+  if (!dateStr) return;
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const hourBranch = parseInt(document.getElementById("birthHour").value, 10);
+
+  const sajuYear = getSajuYear(y, m, d);
+  const yp = getYearPillar(sajuYear);
+  const mp = getMonthPillar(y, m, d, yp.s);
+  const dp = getDayPillar(y, m, d);
+  const hp = getHourPillar(dp.s, hourBranch);
+
+  currentSignature = `${dateStr}_${hourBranch}_${currentGender}`;
+
+  if (countView) {
+    const st = getStats();
+    st.views += 1;
+    saveStats(st);
+  }
+
+  const dayStemObj = STEMS[dp.s];
+  const dayBranchObj = BRANCHES[dp.b];
+  const animal = BRANCHES[yp.b].animal;
+
+  document.getElementById("resultTitle").textContent = `${name}님의 사주 원국`;
+  document.getElementById("resultMeta").textContent =
+    `${y}.${String(m).padStart(2,"0")}.${String(d).padStart(2,"0")} · ${animal}띠 · 일간 ${dayStemObj.ko}${dayStemObj.hanja}(${dayStemObj.el})`;
+
+  // 4기둥 렌더 (시주 | 일주 | 월주 | 년주 순서)
+  const cols = [
+    { label: "시주(時)", p: hp, isDay: false },
+    { label: "일주(日·나)", p: dp, isDay: true },
+    { label: "월주(月)", p: mp, isDay: false },
+    { label: "년주(年)", p: yp, isDay: false }
+  ];
+
+  const grid = document.getElementById("pillarsGrid");
+  grid.innerHTML = cols.map(c => {
+    if (!c.p) {
+      return `
+        <div class="pillar-col">
+          <div class="pillar-label">${c.label}</div>
+          <div class="hanja-box">
+            <div class="glyph-tile empty"><div class="glyph-hanja">-</div><div class="glyph-ko">미상</div></div>
+            <div class="glyph-tile empty"><div class="glyph-hanja">-</div><div class="glyph-ko">미상</div></div>
+          </div>
+          <div class="pillar-ten">시간 미입력</div>
+        </div>
+      `;
+    }
+    const st = STEMS[c.p.s];
+    const br = BRANCHES[c.p.b];
+    const ten = c.isDay ? "일간(본인)" : getTenGod(dp.s, st.el, st.yy);
+    return `
+      <div class="pillar-col ${c.isDay ? "day-master" : ""}">
+        <div class="pillar-label">${c.label}</div>
+        <div class="hanja-box">
+          <div class="glyph-tile ${EL_CLASS[st.el]}">
+            <div class="glyph-hanja">${st.hanja}</div>
+            <div class="glyph-ko">${st.ko} (${st.el})</div>
+          </div>
+          <div class="glyph-tile ${EL_CLASS[br.el]}">
+            <div class="glyph-hanja">${br.hanja}</div>
+            <div class="glyph-ko">${br.ko} (${br.el})</div>
+          </div>
+        </div>
+        <div class="pillar-ten">${ten}</div>
+      </div>
+    `;
+  }).join("");
+
+  // 오행 집계
+  const counts = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 };
+  [yp, mp, dp, hp].forEach(p => {
+    if (!p) return;
+    counts[STEMS[p.s].el] += 1;
+    counts[BRANCHES[p.b].el] += 1;
+  });
+  const totalGlyphs = Object.values(counts).reduce((a, b) => a + b, 0);
+
+  const sortedEl = [...EL_ORDER].sort((a, b) => counts[b] - counts[a]);
+  const strongEl = sortedEl[0];
+  const weakEl = sortedEl[sortedEl.length - 1];
+
+  document.getElementById("ohengSummary").textContent =
+    `강한 기운: ${strongEl} · 보완 필요: ${weakEl}`;
+
+  document.getElementById("ohengBar").innerHTML = EL_ORDER.map(el => {
+    const pct = (counts[el] / totalGlyphs) * 100;
+    return pct > 0 ? `<div style="width:${pct}%;background:${EL_COLOR[el]}"></div>` : "";
+  }).join("");
+
+  document.getElementById("ohengLegend").innerHTML = EL_ORDER.map(el => `
+    <span class="oheng-dot"><span class="dot" style="background:${EL_COLOR[el]}"></span>${el} ${counts[el]}</span>
+  `).join("");
+
+  // 무료 풀이 영역
+  const trait = DAY_MASTER_TRAITS[dayStemObj.ko];
+  document.getElementById("freeAnalysis").innerHTML = `
+    <h3>📜 기본 사주 풀이 (무료)</h3>
+    <div class="tag-row">
+      ${trait.keywords.map(k => `<span class="tag">#${k}</span>`).join("")}
+      <span class="tag">#일지_${dayBranchObj.ko}(${dayBranchObj.el})</span>
+    </div>
+    <p><strong>${trait.title}</strong> — ${trait.desc}</p>
+    <p><strong>올해·2027년 한눈에 보기:</strong> 2027년은 <strong>정미년(丁未年·화/토 기운)</strong>으로, 원국에서 <strong>${weakEl}</strong> 기운을 함께 보완해 주면 일과 금전 흐름이 훨씬 매끄럽게 풀리는 해입니다.</p>
+  `;
+
+  // 유료 프리미엄 영역 갱신
+  const unlocked = isUnlocked(currentSignature);
+  const lockedView = document.getElementById("lockedView");
+  const unlockedView = document.getElementById("unlockedView");
+  document.getElementById("priceBadge").textContent = unlocked ? "잠금 해제됨" : `₩${MONETIZATION_CONFIG.priceKRW.toLocaleString()}`;
+
+  if (unlocked) {
+    lockedView.classList.add("hidden");
+    unlockedView.classList.remove("hidden");
+    const luckyColor = { 목: "초록·민트", 화: "레드·코랄", 토: "베이지·옐로우", 금: "화이트·실버", 수: "네이비·블루" }[weakEl];
+    const luckyDir = { 목: "동쪽", 화: "남쪽", 토: "중앙·남서", 금: "서쪽", 수: "북쪽" }[weakEl];
+    unlockedView.innerHTML = `
+      <p style="font-size:14px;margin:0 0 8px;"><strong>💰 재물운 정밀 분석:</strong> ${trait.wealth}</p>
+      <p style="font-size:14px;margin:0 0 8px;"><strong>💘 연애·결혼운 (${dayBranchObj.ko} 일지):</strong> ${trait.love}</p>
+      <p style="font-size:14px;margin:0 0 8px;"><strong>🗓️ 2027년 정미년 월별 포인트:</strong> 상반기(3~5월)는 새 시작·계약에 유리하고, 하반기(9~11월)는 그동안 뿌린 씨앗이 결과로 돌아오는 시기입니다.</p>
+      <p style="font-size:14px;margin:0;"><strong>🍀 개운 처방 (${weakEl} 보완):</strong> 행운 컬러 <strong>${luckyColor}</strong> · 좋은 방향 <strong>${luckyDir}</strong> · 과한 ${strongEl} 기운을 식혀줄 여유 루틴을 곁들여 보세요.</p>
+    `;
+  } else {
+    lockedView.classList.remove("hidden");
+    unlockedView.classList.add("hidden");
+  }
+
+  // 제휴 추천 카드 동적 매칭
+  const partner = MONETIZATION_CONFIG.partnerLinks[weakEl];
+  document.getElementById("partnerTitle").textContent = partner.title;
+  document.getElementById("partnerDesc").textContent = partner.desc;
+  document.getElementById("partnerLink").href = partner.url;
+}
+
+// 결제 / 수익 통계 모달
+const payModal = document.getElementById("payModal");
+let modalMode = "pay";
+
+function openPayModal(mode) {
+  modalMode = mode;
+  const title = document.getElementById("modalTitle");
+  const desc = document.getElementById("modalDesc");
+  const body = document.getElementById("modalBody");
+  const confirmBtn = document.getElementById("modalConfirmBtn");
+
+  if (mode === "pay") {
+    title.textContent = "💎 프리미엄 리포트 결제";
+    desc.textContent = "실제 서비스 배포 시 토스페이먼츠 / 포트원 / 카카오페이 결제창이 뜨며, 현재는 테스트 결제로 바로 확인하실 수 있어요.";
+    body.innerHTML = `
+      <div class="rev-box">
+        <small>결제 상품</small>
+        <strong>심층 사주·2027년 운세 (${MONETIZATION_CONFIG.priceKRW.toLocaleString()}원)</strong>
+      </div>
+    `;
+    confirmBtn.textContent = "990원 결제 완료 (테스트)";
+    confirmBtn.classList.remove("hidden");
+  } else {
+    const st = getStats();
+    title.textContent = "📊 사이트 수익화 현황 & 설정";
+    desc.textContent = "현재 브라우저 기준 조회수·결제 테스트 매출입니다. 외부 도메인에 배포 후 MONETIZATION_CONFIG에 결제키와 쿠팡 링크를 넣으면 실수익이 발생합니다.";
+    body.innerHTML = `
+      <div class="rev-stat">
+        <div class="rev-box"><small>누적 사주 조회</small><strong>${st.views}회</strong></div>
+        <div class="rev-box"><small>유료 해제(매출)</small><strong>${st.paid}건 (${st.revenue.toLocaleString()}원)</strong></div>
+      </div>
+      <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">
+        • <strong>결제 연동:</strong> 포트원(PortOne) / 토스페이먼츠<br>
+        • <strong>제휴 수익:</strong> 부족한 오행별 쿠팡 파트너스 자동 매칭<br>
+        • <strong>광고 수익:</strong> 하단 AdSense / 카카오 AdFit 슬롯
+      </div>
+    `;
+    confirmBtn.classList.add("hidden");
+  }
+  payModal.classList.add("open");
+}
+
+document.getElementById("analyzeBtn").addEventListener("click", () => runAnalysis(true));
+document.getElementById("payBtn").addEventListener("click", async () => {
+  if (MONETIZATION_CONFIG.portOneStoreId && MONETIZATION_CONFIG.portOneChannelKey && window.PortOne) {
+    try {
+      const res = await window.PortOne.requestPayment({
+        storeId: MONETIZATION_CONFIG.portOneStoreId,
+        channelKey: MONETIZATION_CONFIG.portOneChannelKey,
+        paymentId: "saju-" + Date.now(),
+        orderName: "운명서당 심층 사주 리포트",
+        totalAmount: MONETIZATION_CONFIG.priceKRW,
+        currency: "CURRENCY_KRW",
+        payMethod: "EASY_PAY"
+      });
+      if (!res.code) {
+        setUnlocked(currentSignature);
+        const st = getStats();
+        st.paid += 1;
+        st.revenue += MONETIZATION_CONFIG.priceKRW;
+        saveStats(st);
+        runAnalysis(false);
+        return;
+      }
+    } catch (e) { console.error(e); }
+  }
+  openPayModal("pay");
+});
+document.getElementById("openRevenueBtn").addEventListener("click", () => openPayModal("stats"));
+document.getElementById("modalCloseBtn").addEventListener("click", () => payModal.classList.remove("open"));
+
+document.getElementById("demoUnlockBtn").addEventListener("click", () => {
+  setUnlocked(currentSignature);
+  runAnalysis(false);
+});
+
+document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+  setUnlocked(currentSignature);
+  const st = getStats();
+  st.paid += 1;
+  st.revenue += MONETIZATION_CONFIG.priceKRW;
+  saveStats(st);
+  payModal.classList.remove("open");
+  runAnalysis(false);
+});
+
+// 초기 실행 (나희님 생년월일 기본 세팅)
+runAnalysis(true);
+</script>
+</body>
+</html>
