@@ -1560,7 +1560,8 @@ function openPayModal(mode) {
 }
 
 document.getElementById("analyzeBtn").addEventListener("click", () => runAnalysis(true));
-document.getElementById("payBtn").addEventListener("click", async () => {
+const payBtnEl = document.getElementById("payBtn");
+if (payBtnEl) payBtnEl.addEventListener("click", async () => {
   if (MONETIZATION_CONFIG.portOneStoreId && MONETIZATION_CONFIG.portOneChannelKey && window.PortOne) {
     try {
       const res = await window.PortOne.requestPayment({
@@ -1588,7 +1589,8 @@ document.getElementById("payBtn").addEventListener("click", async () => {
 document.getElementById("openRevenueBtn").addEventListener("click", () => openPayModal("stats"));
 document.getElementById("modalCloseBtn").addEventListener("click", () => payModal.classList.remove("open"));
 
-document.getElementById("demoUnlockBtn").addEventListener("click", () => {
+const demoUnlockEl = document.getElementById("demoUnlockBtn");
+if (demoUnlockEl) demoUnlockEl.addEventListener("click", () => {
   setUnlocked(currentSignature);
   runAnalysis(false);
 });
