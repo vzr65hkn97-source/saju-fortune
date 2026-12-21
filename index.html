@@ -8,7 +8,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<script src="https://cdn.portone.io/v2/browser-sdk.js">
+(function initSplash() {
+  const splash = document.getElementById("introSplash");
+  const vid = document.getElementById("splashVideo");
+  const soundBtn = document.getElementById("splashSoundBtn");
+  const enterBtn = document.getElementById("splashEnterBtn");
+  if (!splash) return;
+
+  try {
+    if (sessionStorage.getItem("unmyeong_splash_done") === "1") {
+      splash.remove();
+      return;
+    }
+  } catch {}
+
+  let closed = false;
+  function closeSplash() {
+    if (closed) return;
+    closed = true;
+    try { sessionStorage.setItem("unmyeong_splash_done", "1"); } catch {}
+    splash.classList.add("is-done");
+    if (vid) { try { vid.pause(); } catch {} }
+    setTimeout(() => { try { splash.remove(); } catch {} }, 650);
+  }
+
+  if (enterBtn) enterBtn.addEventListener("click", closeSplash);
+  if (soundBtn && vid) {
+    soundBtn.addEventListener("click", () => {
+      vid.muted = !vid.muted;
+      soundBtn.textContent = vid.muted ? "🔊 소리 켜기" : "🔇 소리 끄기";
+      if (!vid.muted) { try { vid.play(); } catch {} }
+    });
+  }
+  if (vid) {
+    vid.addEventListener("ended", closeSplash);
+    vid.addEventListener("error", closeSplash);
+    try { vid.play().catch(() => {}); } catch {}
+  }
+  setTimeout(closeSplash, 8500);
+})();
+
+</script>
 <style>
 /*
   Three things this page could be:
@@ -1006,9 +1047,108 @@ body::after {
       font-size: 13.5px;
     }
 
+  
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 35%, rgba(42, 22, 34, 0.96), #070811 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .intro-splash.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-frame {
+      position: relative;
+      width: min(360px, 86vw);
+      max-height: 70vh;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(226, 189, 99, 0.55);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75), 0 0 42px rgba(226, 189, 99, 0.2);
+      background: #0b0d18;
+    }
+    .splash-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .splash-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(180deg, transparent, rgba(7, 8, 17, 0.92));
+      text-align: center;
+      pointer-events: none;
+    }
+    .splash-caption strong {
+      display: block;
+      font-family: "Noto Serif KR", "Hahmlet", serif;
+      font-size: 17px;
+      color: #FFF7E4;
+      margin-bottom: 3px;
+    }
+    .splash-caption span {
+      font-size: 12px;
+      color: #E2BD63;
+    }
+    .splash-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .splash-sound-btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 189, 99, 0.4);
+      background: rgba(255,255,255,0.08);
+      color: #F5E0A6;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .splash-enter-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #E2BD63, #C6923A);
+      color: #16120B;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(226, 189, 99, 0.35);
+    }
+
   </style>
 </head>
 <body>
+  <!-- Opening Video Splash -->
+  <div class="intro-splash" id="introSplash" role="dialog" aria-label="운명서당 오프닝">
+    <div class="splash-frame">
+      <video id="splashVideo" src="./assets/intro-promo.mp4" autoplay muted playsinline preload="auto"></video>
+      <div class="splash-caption">
+        <strong>🔮 운명서당 · 2027 정미년</strong>
+        <span>별빛 아래 나만의 사주 명식을 열어보세요</span>
+      </div>
+    </div>
+    <div class="splash-controls">
+      <button type="button" class="splash-sound-btn" id="splashSoundBtn">🔊 소리 켜기</button>
+      <button type="button" class="splash-enter-btn" id="splashEnterBtn">✨ 바로 사주 보기 →</button>
+    </div>
+  </div>
+
 <div class="wrap">
   <header class="masthead">
     <div class="brand">
