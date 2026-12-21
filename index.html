@@ -1041,13 +1041,84 @@ function runAnalysis(countView = true) {
   if (unlocked) {
     lockedView.classList.add("hidden");
     unlockedView.classList.remove("hidden");
-    const luckyColor = { 목: "초록·민트", 화: "레드·코랄", 토: "베이지·옐로우", 금: "화이트·실버", 수: "네이비·블루" }[weakEl];
-    const luckyDir = { 목: "동쪽", 화: "남쪽", 토: "중앙·남서", 금: "서쪽", 수: "북쪽" }[weakEl];
+    const luckyColor = { 목: "포레스트 그린 · 민트 · 올리브", 화: "버건디 · 코랄 · 웜레드", 토: "샌드 베이지 · 머스타드 · 브라운", 금: "실버 · 화이트 · 샴페인 골드", 수: "딥 네이비 · 차콜 · 블루" }[weakEl];
+    const luckyDir = { 목: "동쪽 (창가·책상 동향 배치 추천)", 화: "남쪽 (밝고 따뜻한 조명)", 토: "중앙·남서쪽 (안정감 있는 원목/도자기 소품)", 금: "서쪽 (깔끔한 메탈·정리된 공간)", 수: "북쪽 (차분한 서재·물가 산책)" }[weakEl];
+    const luckyNum = { 목: "3, 8", 화: "2, 7", 토: "5, 10", 금: "4, 9", 수: "1, 6" }[weakEl];
+    const healthTip = {
+      목: "간·담과 눈 피로, 목·어깨 뭉침을 조심해야 합니다. 야근 후 블루라이트를 줄이고 가벼운 스트레칭과 푸른 채소 섭취가 큰 도움이 됩니다.",
+      화: "심장·혈압과 수면 리듬 관리가 핵심입니다. 생각이 많아질수록 밤에 카페인을 줄이고, 반신욕이나 호흡 명상으로 열기를 내려주세요.",
+      토: "위장·소화기 계통과 컨디션 기복을 챙겨야 합니다. 불규칙한 식사를 피하고, 따뜻한 음식과 규칙적인 식사 시간만 지켜도 기운이 안정됩니다.",
+      금: "호흡기·피부·면역력 관리에 신경 쓰면 좋습니다. 건조한 계절에는 수분 보충을 충분히 하고, 유산소 운동으로 폐활량을 키워 주세요.",
+      수: "신장·방광과 하체 부종, 만성 피로를 주의해야 합니다. 짠 음식을 줄이고 따뜻한 물·족욕으로 몸의 순환을 돕는 것이 좋습니다."
+    }[weakEl];
+    const tenGod2027Stem = getTenGod(dp.s, "화", "음");
+    const tenGod2027Branch = getTenGod(dp.s, "토", "음");
+    const yearThemeMap = {
+      비견: "주도권이 강해지며 내 이름과 실력으로 승부 보는 해",
+      겁재: "경쟁 속에서 기회가 열리므로 동업·지출 관리에 신중해야 할 해",
+      식신: "아이디어와 재능이 자연스럽게 수익과 성과로 이어지는 풍요의 해",
+      상관: "표현력과 변신이 빛을 발해 새 판을 짜거나 이직·창업운이 강한 해",
+      편재: "움직이는 만큼 큰 재물과 새로운 기회·인맥이 들어오는 역동적인 해",
+      정재: "차곡차곡 안정적으로 자산이 불어나고 현실적 결실을 맺는 해",
+      편관: "책임과 역할이 커지지만, 버텨내면 명예와 큰 도약을 얻는 해",
+      정관: "조직·사회에서 인정받고 승진·합격·계약 등 반듯한 성과가 따르는 해",
+      편인: "직관과 통찰이 날카로워지며 전문 공부·자격·콘텐츠에 유리한 해",
+      정인: "윗사람과 귀인의 도움으로 문서·부동산·학업운이 따뜻하게 풀리는 해"
+    };
+    const careerAdvice = {
+      목: "새로운 기획·런칭·교육·브랜딩처럼 처음 판을 벌이고 키워나가는 일에서 두각을 나타냅니다.",
+      화: "사람 앞에 서거나 시선을 끄는 홍보·마케팅·콘텐츠·세일즈 분야에서 압도적인 존재감을 발휘합니다.",
+      토: "신뢰와 조율이 핵심인 관리·부동산·운영·중개·기획 총괄 역할에서 가장 안정적으로 크게 성장합니다.",
+      금: "기준이 명확한 재무·분석·IT·법무·전문기술 분야에서 칼 같은 일 처리로 높은 평가를 받습니다.",
+      수: "변화를 읽고 연결하는 유통·무역·플랫폼·투자·컨설팅 분야에서 남들보다 한 발 앞선 기회를 잡습니다."
+    }[strongEl];
+    const displayName = (document.getElementById("nameInput").value || "").trim() || "방문자";
+
     unlockedView.innerHTML = `
-      <p style="font-size:14px;margin:0 0 8px;"><strong>💰 재물운 정밀 분석:</strong> ${trait.wealth}</p>
-      <p style="font-size:14px;margin:0 0 8px;"><strong>💘 연애·결혼운 (${dayBranchObj.ko} 일지):</strong> ${trait.love}</p>
-      <p style="font-size:14px;margin:0 0 8px;"><strong>🗓️ 2027년 정미년 월별 포인트:</strong> 상반기(3~5월)는 새 시작·계약에 유리하고, 하반기(9~11월)는 그동안 뿌린 씨앗이 결과로 돌아오는 시기입니다.</p>
-      <p style="font-size:14px;margin:0;"><strong>🍀 개운 처방 (${weakEl} 보완):</strong> 행운 컬러 <strong>${luckyColor}</strong> · 좋은 방향 <strong>${luckyDir}</strong> · 과한 ${strongEl} 기운을 식혀줄 여유 루틴을 곁들여 보세요.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.7;">
+        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">✨ 1. ${displayName}님의 2027 정미년(丁未年) 총운</div>
+          <p style="margin:0;">2027년은 하늘에서 <strong>정화(丁·${tenGod2027Stem})</strong>, 땅에서 <strong>미토(未·${tenGod2027Branch})</strong> 기운이 들어오는 해입니다. 올해의 핵심 키워드는 <strong>“${yearThemeMap[tenGod2027Stem]}”</strong>이며, 하반기로 갈수록 <strong>${tenGod2027Branch}</strong>의 기운이 현실적인 결과물로 굳어집니다. 원국에서 가장 강한 <strong>${strongEl}(${counts[strongEl]})</strong> 기운을 무기로 삼되, 부족한 <strong>${weakEl}(${counts[weakEl]})</strong> 기운을 의식적으로 채워주면 운의 기복 없이 탄탄하게 치고 나갈 수 있습니다.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#8a6b2e;margin-bottom:4px;">💰 2. 재물운 & 돈 모이는 전략</div>
+          <p style="margin:0 0 6px;">${trait.wealth}</p>
+          <p style="margin:0;color:var(--ink-muted);font-size:13px;"><strong>2027 재물 포인트:</strong> 상반기(2~5월)에는 새로운 수익 파이프라인이나 계약·협상 기회가 들어오기 좋고, 7~8월은 충동 지출·보증·큰 현금 이동을 조심하는 편이 유리합니다. 10~12월에는 연초에 심어둔 일들이 정산·보너스·자산 상승으로 돌아오는 흐름입니다.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">💼 3. 직업·커리어·이직운</div>
+          <p style="margin:0;">${careerAdvice} 2027년에는 특히 <strong>${tenGod2027Stem}</strong>의 영향으로 기존의 방식을 조금 바꿔 새로운 툴이나 사이드 프로젝트를 병행할 때 성과가 2배로 커집니다. 이직이나 직무 전환을 고민 중이라면 봄(3~4월)과 초가을(9월)이 가장 좋은 타이밍입니다.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#9b2c2c;margin-bottom:4px;">💘 4. 연애·결혼·인간관계운 (${dayBranchObj.ko} 일지)</div>
+          <p style="margin:0 0 6px;">${trait.love}</p>
+          <p style="margin:0;color:var(--ink-muted);font-size:13px;"><strong>2027 인연 조언:</strong> 정미년의 따뜻한 화·토 기운이 감정을 솔직하게 열어주는 역할을 합니다. 커플·예비부부는 5~6월과 10월에 중요한 약속이나 미래 계획이 구체화되기 좋고, 솔로는 모임·지인 소개·취미 활동에서 결이 맞는 인연을 만날 확률이 높습니다.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#2f6b4f;margin-bottom:4px;">🗓️ 5. 2027년 분기별 실행 로드맵</div>
+          <p style="margin:0 0 4px;"><strong>• 1분기(1~3월) 씨앗 뿌리기:</strong> 새해 목표와 루틴을 세우고, 미뤄둔 정리·계약 준비를 끝내세요.</p>
+          <p style="margin:0 0 4px;"><strong>• 2분기(4~6월) 확장·도약:</strong> 대인관계와 일이 가장 활발히 뻗어 나가는 시기. 제안을 망설이지 말고 잡으세요.</p>
+          <p style="margin:0 0 4px;"><strong>• 3분기(7~9월) 점검·내실:</strong> 속도를 잠시 낮추고 건강·지출·서류 디테일을 꼼꼼히 점검하세요.</p>
+          <p style="margin:0;"><strong>• 4분기(10~12월) 수확·정산:</strong> 한 해의 노력이 결과와 보상으로 돌아옵니다. 다음 해를 위한 저축·재정비에 좋습니다.</p>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#2b547e;margin-bottom:4px;">🩺 6. 건강 & 멘탈 관리 (${weakEl} 기운 케어)</div>
+          <p style="margin:0;">${healthTip}</p>
+        </div>
+
+        <div style="background:linear-gradient(135deg,#fff9eb,#fff);border:1px solid #d9bf83;border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#8a6b2e;margin-bottom:4px;">🍀 7. ${displayName}님 맞춤 개운 처방전</div>
+          <p style="margin:0 0 4px;">• <strong>부족한 오행:</strong> <strong>${weakEl}</strong> 기운 보완 (과한 ${strongEl} 기운 밸런스 조절)</p>
+          <p style="margin:0 0 4px;">• <strong>행운 컬러:</strong> ${luckyColor}</p>
+          <p style="margin:0 0 4px;">• <strong>좋은 방향:</strong> ${luckyDir}</p>
+          <p style="margin:0;">• <strong>행운 숫자:</strong> ${luckyNum}</p>
+        </div>
+      </div>
     `;
   } else {
     lockedView.classList.remove("hidden");
@@ -1073,8 +1144,8 @@ function openPayModal(mode) {
   const confirmBtn = document.getElementById("modalConfirmBtn");
 
   if (mode === "pay") {
-    title.textContent = "💛 카카오페이 990원 송금";
-    desc.textContent = "아래 버튼으로 990원을 송금하신 뒤, 입금자명을 적고 완료 버튼을 누르면 심층 사주 리포트가 바로 열립니다.";
+    title.textContent = "🔮 운명서당 990원 심층 리포트";
+    desc.textContent = "아래 버튼으로 크티(운명서당)에서 결제하신 뒤, 결제자명(또는 닉네임)을 적고 완료 버튼을 누르면 심층 사주 리포트가 바로 열립니다.";
     body.innerHTML = `
       <div class="rev-box" style="margin-bottom:10px;">
         <small>결제 상품</small>
