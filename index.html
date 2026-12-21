@@ -8,386 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<script src="https://cdn.portone.io/v2/browser-sdk.js">
-
-
-(function initHeroVideo() {
-  const v = document.getElementById("heroIntroVideo");
-  const b = document.getElementById("heroSoundBtn");
-  if (!v || !b) return;
-  b.addEventListener("click", () => {
-    v.muted = !v.muted;
-    b.textContent = v.muted ? "🔊 소리" : "🔇 끄기";
-    if (!v.muted) { try { v.play(); } catch {} }
-  });
-})();
-
-
-// ===== Multi-Category Affiliate Catalog (개운 소품 / 생필품 / 가전·리빙) =====
-const CATEGORY_CATALOG = {
-  decor: {
-    label: "🔮 개운 소품",
-    mok: { name: "모리앤 개운죽 수경재배 세트 (2개입)", price: "16,900원", url: "https://link.coupang.com/a/jEWw99EavQ", img: "./assets/lucky-mok.jpg", tag: "🌿 목 木 · 성장운·재물운", desc: "막힌 기운을 뻗어나가게 해 성장운과 재물운을 부르는 대표 개운 식물이에요.", chips: ["⭐ 리뷰 240+", "🚀 로켓 내일", "🪴 유리병 포함"] },
-    hwa: { name: "클라(KLAR) 천연 가넷 14k 원석팔찌 (4mm)", price: "18,800원", url: "https://link.coupang.com/a/jEWFZrWuSy", img: "./assets/lucky-hwa.jpg", tag: "🔥 화 火 · 활력·인연운", desc: "열정과 붉은 화 기운을 상징하는 천연 가넷 원석이 정미년 인연과 활력을 지켜줍니다.", chips: ["💎 천연 가넷", "🚀 로켓 내일", "✨ 14k 골드볼"] },
-    to:  { name: "설월 백자 달항아리 도자기 오브제 화병", price: "38,660원", url: "https://link.coupang.com/a/jEWNacDaXQ", img: "./assets/lucky-to.jpg", tag: "🏺 토 土 · 재물저장·집안안정", desc: "둥근 보름달 모양의 백자 달항아리는 예로부터 복과 재물을 가두어 담는 길상 오브제예요.", chips: ["🏺 도자기 백자", "🚀 로켓 내일", "🎁 선물상자"] },
-    geum:{ name: "쿠칭아일랜드 오복삼재막이 황동 현관종", price: "26,630원", url: "https://link.coupang.com/a/jEWRS6XOLs", img: "./assets/lucky-geum.jpg", tag: "🔔 금 金 · 액운차단·귀인운", desc: "현관에 걸어두면 맑은 쇳소리로 나쁜 기운을 쫓고 좋은 손님·금전 기운을 불러들입니다.", chips: ["🔔 황동 액막이", "🚀 로켓 내일", "✨ 현관 인테리어"] },
-    su:  { name: "클라(KLAR) 천연 아쿠아마린 14k GF 원석팔찌", price: "19,800원", url: "https://link.coupang.com/a/jEWWw8vCrA", img: "./assets/lucky-su.jpg", tag: "💧 수 水 · 지혜·마음안정", desc: "맑은 바다색 아쿠아마린이 과열된 마음을 식혀주고 차분한 판단력과 유연함을 채워줍니다.", chips: ["💎 천연 아쿠아마린", "🚀 로켓 내일", "✨ 데일리 포인트"] }
-  },
-  life: {
-    label: "🧻 생필품",
-    mok: { name: "크리넥스 코튼처럼 부드러운 프리미엄 미니티슈 카카오프렌즈 6입", price: "8,700원", url: "https://link.coupang.com/a/jE2lizQmlM", img: "./assets/life-mok.jpg", tag: "🌿 목 木 · 깔끔한 일상", desc: "부드러운 코튼 감촉의 데일리 미니티슈! 책상·화장대·차량에 두고 쓰기 딱 좋아요.", chips: ["🧻 230매×6입", "🚀 로켓 내일", "🐻 카카오 에디션"] },
-    hwa: { name: "코코도르 그란데 디퓨저 우디호텔 500ml 2개", price: "13,730원", url: "https://link.coupang.com/a/jE2mYlClMq", img: "./assets/life-hwa.jpg", tag: "🔥 화 火 · 공간 분위기·향기", desc: "집안을 고급 호텔 라운지처럼 따뜻하고 기분 좋게 채워주는 대용량 디퓨저 세트예요.", chips: ["🕯️ 56% 할인중", "🚀 로켓 내일", "💐 500ml×2개"] },
-    to:  { name: "록신 프리미엄 헤링본 호텔 수건 5종 세트 180g 40수 코마사", price: "18,050원", url: "https://link.coupang.com/a/jE2oddxsvk", img: "./assets/life-to.jpg", tag: "🏺 토 土 · 집안 복·포근함", desc: "새해엔 낡은 수건부터 바꾸면 집안 기운이 달라져요. 도톰한 180g 호텔급 5종 세트!", chips: ["🛁 29% 할인중", "🚀 로켓 내일", "✨ 40수 코마사"] },
-    geum:{ name: "코멧 진공 스테인리스 텀블러 세트 블랙 900ml", price: "9,690원", url: "https://link.coupang.com/a/jE2pkNu4ya", img: "./assets/life-geum.jpg", tag: "🔔 금 金 · 결단력·데일리", desc: "단단한 스테인리스 재질과 손잡이·빨대풀세트 구성으로 가성비 최고 900ml 텀블러!", chips: ["🧊 37% 할인중", "🚀 로켓 내일", "🖤 900ml 풀세트"] },
-    su:  { name: "탐사 샘물 2L 12개", price: "5,600원", url: "https://link.coupang.com/a/jE2qdq5Q72", img: "./assets/life-su.jpg", tag: "💧 수 水 · 수분·순환", desc: "집에 떨어지면 안 되는 필수 생수! 물 기운 부족할 때 가장 실속 있게 챙기기 좋아요.", chips: ["💧 43% 할인중", "🚀 로켓 내일", "📦 2L×12병"] }
-  },
-  tech: {
-    label: "🔌 가전·리빙",
-    mok: { name: "홈플래닛 블루라이트 차단 LED 학습용 스탠드 화이트", price: "8,590원", url: "https://link.coupang.com/a/jE2q3FdZvM", img: "./assets/tech-mok.jpg", tag: "🌿 목 木 · 눈건강·집중운", desc: "목 기운(눈·피로)을 지켜주는 블루라이트 차단 LED 스탠드. 공부·업무 책상에 강추!", chips: ["💡 36% 할인중", "🚀 로켓 내일", "👀 시력 보호"] },
-    hwa: { name: "키친아트 솔리드 전기주전자 KAEK-B1500FT", price: "10,400원", url: "https://link.coupang.com/a/jE2rZOMFbw", img: "./assets/tech-hwa.jpg", tag: "🔥 화 火 · 따뜻한 차·활력", desc: "아침마다 따뜻한 물과 차 한 잔으로 정미년 화 기운을 부드럽게 깨워주는 전기포트!", chips: ["☕ 59% 할인중", "🚀 로켓 내일", "⚡ 1.5L 실용형"] },
-    to:  { name: "HanilMedical 탄소열선 고급 전기요 HL-D205(25) S", price: "24,900원", url: "https://link.coupang.com/a/jE2tgS6WnQ", img: "./assets/tech-to.jpg", tag: "🏺 토 土 · 숙면·건강", desc: "겨울철 몸을 따뜻하게 데워주어 흙(토)처럼 든든한 휴식을 돕는 탄소열선 전기요!", chips: ["🛏️ 66% 할인중", "🚀 로켓 내일", "🔥 탄소열선"] },
-    geum:{ name: "RUMOOR 맥세이프 무선 보조배터리 10000mAh W5Pro", price: "19,900원", url: "https://link.coupang.com/a/jE2uaZI7qu", img: "./assets/tech-geum.jpg", tag: "🔔 금 金 · 실행력·스마트", desc: "아이폰·갤럭시 모두 딱 붙는 10000mAh 맥세이프 고속충전 보조배터리! 외출 필수템.", chips: ["🔋 83% 할인중", "⚡ PD 고속충전", "🧲 맥세이프"] },
-    su:  { name: "오아 듀얼미스트 미니 무선 초음파 가습기", price: "27,800원", url: "https://link.coupang.com/a/jE2u6rearY", img: "./assets/tech-su.jpg", tag: "💧 수 水 · 촉촉한 순환", desc: "건조한 겨울 사무실·침실 공기를 촉촉한 수 기운으로 채워주는 무선 듀얼 가습기!", chips: ["💨 36% 할인중", "🚀 로켓 내일", "🔋 무선 휴대용"] }
-  }
-};
-
-let currentPartnerCategory = "decor";
-
-function applyCategoryCatalog(cat) {
-  currentPartnerCategory = cat;
-  const data = CATEGORY_CATALOG[cat] || CATEGORY_CATALOG.decor;
-  document.querySelectorAll(".cat-tab").forEach((b) => {
-    b.classList.toggle("is-active", b.dataset.cat === cat);
-  });
-  // Update the active featured card & 5-grid from CATEGORY_CATALOG
-  const activeTab = document.querySelector(".lucky-tab.is-active");
-  const el = activeTab ? activeTab.dataset.el : "mok";
-  const item = data[el] || data.mok;
-  const img = document.getElementById("luckyImg");
-  const badge = document.getElementById("luckyElBadge");
-  const nameEl = document.getElementById("luckyName");
-  const descEl = document.getElementById("luckyDesc");
-  const chipsEl = document.getElementById("luckyChips");
-  const btn = document.getElementById("luckyBtn");
-  if (img) { img.src = item.img; img.alt = item.name; }
-  if (badge) badge.textContent = item.tag;
-  if (nameEl) nameEl.textContent = `${item.name} · ${item.price}`;
-  if (descEl) descEl.textContent = item.desc;
-  if (chipsEl) chipsEl.innerHTML = item.chips.map((c) => `<span class="lucky-chip">${c}</span>`).join("");
-  if (btn) btn.href = item.url;
-
-  const grid = document.getElementById("luckyAllGrid");
-  if (grid) {
-    const order = ["mok", "hwa", "to", "geum", "su"];
-    const labels = { mok: "🌿 목 木", hwa: "🔥 화 火", to: "🏺 토 土", geum: "🔔 금 金", su: "💧 수 水" };
-    grid.innerHTML = order.map((k) => {
-      const it = data[k];
-      return `<a class="lucky-mini-card" href="${it.url}" target="_blank" rel="noopener noreferrer">
-        <img src="${it.img}" alt="${it.name}" loading="lazy" />
-        <div class="lucky-mini-el">${labels[k]}</div>
-        <div class="lucky-mini-name">${it.name} · ${it.price}</div>
-        <span class="lucky-mini-cta">쿠팡에서 보기 →</span>
-      </a>`;
-    }).join("");
-  }
-}
-
-document.addEventListener("click", (e) => {
-  const ct = e.target.closest(".cat-tab");
-  if (ct && ct.dataset.cat) {
-    applyCategoryCatalog(ct.dataset.cat);
-    return;
-  }
-  const lt = e.target.closest(".lucky-tab");
-  if (lt && lt.dataset.el) {
-    setTimeout(() => applyCategoryCatalog(currentPartnerCategory), 10);
-  }
-});
-
-// ===== Save Result Image with 운명서당 Watermark =====
-function drawRoundedRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  if (typeof ctx.roundRect === "function") {
-    ctx.roundRect(x, y, w, h, r);
-  } else {
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-  }
-  ctx.closePath();
-}
-
-function showImagePreviewModal(dataUrl, filename) {
-  let modal = document.getElementById("imgSaveModal");
-  if (modal) modal.remove();
-  modal = document.createElement("div");
-  modal.id = "imgSaveModal";
-  modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(5,6,14,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;";
-  modal.innerHTML = `
-    <div style="max-width:360px;width:100%;background:#13172b;border:1px solid rgba(226,189,99,0.5);border-radius:18px;padding:14px;text-align:center;">
-      <div style="font-size:13px;color:#F5E0A6;font-weight:700;margin-bottom:8px;">📸 이미지를 꾹 눌러 '사진에 저장'하거나 아래 버튼을 누르세요!</div>
-      <img src="${dataUrl}" alt="운명서당 사주 결과 카드" style="width:100%;max-height:60vh;object-fit:contain;border-radius:12px;border:1px solid rgba(226,189,99,0.3);margin-bottom:10px;" />
-      <div style="display:flex;gap:8px;justify-content:center;">
-        <a href="${dataUrl}" download="${filename}" style="flex:1;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#E2BD63,#C6923A);color:#16120B;font-weight:800;font-size:13px;text-decoration:none;">⬇️ 파일 저장</a>
-        <button type="button" id="closeImgModalBtn" style="padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">닫기</button>
-      </div>
-    </div>`;
-  document.body.appendChild(modal);
-  document.getElementById("closeImgModalBtn")?.addEventListener("click", () => modal.remove());
-  modal.addEventListener("click", (ev) => { if (ev.target === modal) modal.remove(); });
-}
-
-function downloadFortuneCard(opts) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 900;
-  canvas.height = 1220;
-  const ctx = canvas.getContext("2d");
-
-  const grad = ctx.createLinearGradient(0, 0, 900, 1220);
-  grad.addColorStop(0, "#121528");
-  grad.addColorStop(0.55, "#1E1220");
-  grad.addColorStop(1, "#090B14");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 900, 1220);
-
-  ctx.strokeStyle = "rgba(226, 189, 99, 0.72)";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(28, 28, 844, 1164);
-  ctx.strokeStyle = "rgba(226, 189, 99, 0.25)";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(42, 42, 816, 1136);
-
-  ctx.fillStyle = "#B93836";
-  drawRoundedRect(ctx, 70, 72, 92, 92, 16);
-  ctx.fill();
-  ctx.strokeStyle = "#F5D78A";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = "#FFF7E4";
-  ctx.font = "bold 28px serif";
-  ctx.textAlign = "center";
-  ctx.fillText("운명", 116, 113);
-  ctx.fillText("서당", 116, 147);
-
-  ctx.textAlign = "left";
-  ctx.fillStyle = "#E2BD63";
-  ctx.font = "bold 22px sans-serif";
-  ctx.fillText("2027 정미년(丁未年) 특별 감정서", 184, 108);
-  ctx.fillStyle = "#FFF7E4";
-  ctx.font = "bold 36px serif";
-  ctx.fillText(opts.title, 184, 154);
-
-  ctx.fillStyle = "rgba(226, 189, 99, 0.16)";
-  drawRoundedRect(ctx, 70, 198, 760, 56, 28);
-  ctx.fill();
-  ctx.fillStyle = "#F5E0A6";
-  ctx.font = "bold 24px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(opts.subtitle, 450, 235);
-
-  let y = 290;
-  ctx.textAlign = "left";
-  opts.sections.forEach((sec) => {
-    ctx.fillStyle = "rgba(255,255,255,0.05)";
-    drawRoundedRect(ctx, 70, y, 760, 196, 18);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(226, 189, 99, 0.25)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.fillStyle = "#F5D78A";
-    ctx.font = "bold 24px sans-serif";
-    ctx.fillText(sec.heading, 98, y + 44);
-
-    ctx.fillStyle = "#EAE4D7";
-    ctx.font = "22px sans-serif";
-    const words = sec.body.split("");
-    let line = "";
-    let ly = y + 86;
-    for (let i = 0; i < words.length; i++) {
-      const test = line + words[i];
-      if (ctx.measureText(test).width > 700) {
-        ctx.fillText(line, 98, ly);
-        line = words[i];
-        ly += 34;
-        if (ly > y + 178) break;
-      } else {
-        line = test;
-      }
-    }
-    if (line && ly <= y + 180) ctx.fillText(line, 98, ly);
-    y += 218;
-  });
-
-  ctx.fillStyle = "rgba(226, 189, 99, 0.15)";
-  ctx.fillRect(70, 1085, 760, 2);
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#E2BD63";
-  ctx.font = "bold 24px serif";
-  ctx.fillText("🔮 운명서당 · 運明書堂", 450, 1132);
-  ctx.fillStyle = "#C7BFA9";
-  ctx.font = "19px sans-serif";
-  ctx.fillText("vzr65hkn97-source.github.io/saju-fortune", 450, 1166);
-
-  const dataUrl = canvas.toDataURL("image/png");
-  const filename = opts.filename || "unmyeong-saju-2027.png";
-  // Trigger download AND show preview modal (works 100% on iPhone Safari / Kakao / Threads in-app browser!)
-  try {
-    const link = document.createElement("a");
-    link.download = filename;
-    link.href = dataUrl;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  } catch {}
-  showImagePreviewModal(dataUrl, filename);
-}
-
-// ===== Mode Switch & Pet Fortune Logic =====
-(function initModesAndPet() {
-  const humanBtn = document.getElementById("modeHumanBtn");
-  const petBtn = document.getElementById("modePetBtn");
-  const mainEl = document.querySelector("main.layout");
-  const petPanel = document.getElementById("petPanel");
-  const shareHumanBar = document.getElementById("humanShareBar");
-
-  if (humanBtn && petBtn && mainEl && petPanel) {
-    humanBtn.addEventListener("click", () => {
-      humanBtn.classList.add("is-active");
-      petBtn.classList.remove("is-active");
-      mainEl.classList.remove("hidden-panel");
-      petPanel.classList.add("hidden-panel");
-    });
-    petBtn.addEventListener("click", () => {
-      petBtn.classList.add("is-active");
-      humanBtn.classList.remove("is-active");
-      mainEl.classList.add("hidden-panel");
-      petPanel.classList.remove("hidden-panel");
-    });
-  }
-
-  let petType = "cat";
-  const catBtn = document.getElementById("petCatBtn");
-  const dogBtn = document.getElementById("petDogBtn");
-  const petNameInput = document.getElementById("petNameInput");
-  const petBirthInput = document.getElementById("petBirthInput");
-  const petAnalyzeBtn = document.getElementById("petAnalyzeBtn");
-
-  function renderPetFortune() {
-    const name = (petNameInput?.value || "").trim() || (petType === "cat" ? "까뮤" : "초코");
-    const bVal = petBirthInput?.value || "2023-05-15";
-    const seed = bVal.split("-").reduce((a, b) => a + Number(b || 0), 0);
-    const profiles = [
-      { badge: "🌿 생기발랄 목(木) 기운", luck: "산책·창밖 구경·새 장난감에 반응이 폭발하는 호기심 대장!", health: "눈곱·피부 컨디션만 가볍게 살펴주시면 사계절 내내 쌩쌩해요.", bond: "집사가 말 걸어줄 때 유독 귀를 쫑긋하며 2027년 애교 지수가 최고조에 달해요." },
-      { badge: "🔥 사랑둥이 화(火) 기운", luck: "2027년 정미년의 따뜻한 불 기운과 찰떡! 집사 껌딱지 예약이에요.", health: "수분 섭취만 신경 써주시면 활동량도 좋고 털 윤기도 반짝반짝해져요.", bond: "집사에게 좋은 기운과 재물복을 물어다 주는 작은 복덩이 역할을 톡톡히 합니다." },
-      { badge: "🏺 듬직한 토(土) 기운", luck: "먹성도 좋고 잠자리도 편안해지는 안정감 넘치는 한 해예요.", health: "체중 관리와 적당한 우다다·터그놀이로 활력을 유지해 주세요.", bond: "집사가 지칠 때마다 옆에 조용히 와서 기대어주는 최고의 힐링 요정!" },
-      { badge: "🔔 도도·똑똑 금(金) 기운", luck: "눈치가 100단이라 집사 기분을 귀신같이 알아채는 천재 모드!", health: "치아·잇몸 관리와 정기 브러싱을 챙겨주시면 2027년 병원 갈 일이 쑥 줄어요.", bond: "간식 줄 때마다 2027년 집사의 금전운도 함께 올라가는 기분 좋은 케미!" },
-      { badge: "💧 순둥·힐링 수(水) 기운", luck: "물 흐르듯 순하고 적응력이 최고조로 올라가 새 환경도 거뜬해요.", health: "음수량 체크와 따뜻한 잠자리만 챙겨주시면 최상의 컨디션을 유지해요.", bond: "집사 목소리만 들어도 마음이 사르르 녹아드는 평온한 2027년이 됩니다." }
-    ];
-    const p = profiles[seed % profiles.length];
-    const icon = petType === "cat" ? "🐱" : "🐶";
-    document.getElementById("petResultTitle").textContent = `${icon} ${name}의 2027 정미년 운세`;
-    document.getElementById("petElementBadge").textContent = p.badge;
-    document.getElementById("petResultBody").innerHTML = `
-      <div class="pet-result-section"><strong>✨ 2027 총운 · 우리 아이 기질</strong>${p.luck}</div>
-      <div class="pet-result-section"><strong>🩺 2027 건강·케어 포인트</strong>${p.health}</div>
-      <div class="pet-result-section"><strong>💞 집사와의 2027 찰떡 케미</strong>${p.bond}</div>
-    `;
-    const prodImg = document.getElementById("petProductImg");
-    const prodName = document.getElementById("petProductName");
-    const prodLink = document.getElementById("petProductLink");
-    if (petType === "cat") {
-      prodImg.src = "./assets/pet-cat.jpg";
-      prodName.textContent = "챠오츄르 고양이 버라이어티 간식, 참치, 280g · 11,950원";
-      prodLink.href = "https://link.coupang.com/a/jE2v6HESe4";
-    } else {
-      prodImg.src = "./assets/pet-dog.jpg";
-      prodName.textContent = "그리니즈 강아지 덴탈껌, 티니 오리지널, 170g · 9,800원";
-      prodLink.href = "https://link.coupang.com/a/jE2w3ZPROC";
-    }
-    window._lastPetProfile = { icon, name, badge: p.badge, p };
-  }
-
-  if (catBtn && dogBtn) {
-    catBtn.addEventListener("click", () => {
-      petType = "cat";
-      catBtn.classList.add("is-active");
-      dogBtn.classList.remove("is-active");
-      renderPetFortune();
-    });
-    dogBtn.addEventListener("click", () => {
-      petType = "dog";
-      dogBtn.classList.add("is-active");
-      catBtn.classList.remove("is-active");
-      renderPetFortune();
-    });
-  }
-  if (petAnalyzeBtn) petAnalyzeBtn.addEventListener("click", renderPetFortune);
-  renderPetFortune();
-
-  // Save & Share buttons
-  document.getElementById("saveHumanImgBtn")?.addEventListener("click", () => {
-    const title = document.getElementById("pillarTitle")?.textContent || "방문자님의 사주 원국";
-    const sub = document.getElementById("pillarMeta")?.textContent || "2027 정미년 운명서당";
-    const sum = document.getElementById("freeSummary")?.innerText?.slice(0, 110) || "2027 정미년 나만의 흐름을 확인하세요.";
-    const elDist = document.getElementById("elementSummaryText")?.textContent || "오행 밸런스 분석";
-    downloadFortuneCard({
-      title,
-      subtitle: sub,
-      filename: "unmyeong-saju-2027.png",
-      sections: [
-        { heading: "⚖️ 오행 분포 & 부족한 기운", body: elDist },
-        { heading: "📜 2027 정미년 핵심 풀이", body: sum.replace(/
-+/g, " ") },
-        { heading: "🍀 2027 행운 가이드", body: "운명서당에서 1~12월 월별 운세와 내 사주 맞춤 개운 아이템까지 무료로 확인해 보세요!" }
-      ]
-    });
-  });
-
-  document.getElementById("savePetImgBtn")?.addEventListener("click", () => {
-    const lp = window._lastPetProfile || { icon: "🐱", name: "까뮤", badge: "화 기운", p: { luck: "", health: "", bond: "" } };
-    downloadFortuneCard({
-      title: `${lp.icon} ${lp.name}의 2027 운세`,
-      subtitle: lp.badge,
-      filename: `unmyeong-pet-${lp.name}-2027.png`,
-      sections: [
-        { heading: "✨ 2027 총운 · 우리 아이 기질", body: lp.p.luck },
-        { heading: "🩺 2027 건강·케어 포인트", body: lp.p.health },
-        { heading: "💞 집사와의 2027 찰떡 케미", body: lp.p.bond }
-      ]
-    });
-  });
-
-  async function shareSite(text) {
-    const url = "https://vzr65hkn97-source.github.io/saju-fortune/";
-    if (navigator.share) {
-      try { await navigator.share({ title: "운명서당 · 2027 정미년 무료 사주", text, url }); return; } catch {}
-    }
-    try {
-      await navigator.clipboard.writeText(`${text}
-${url}`);
-      const btn = document.activeElement; if (btn && btn.tagName === "BUTTON") { const orig = btn.textContent; btn.textContent = "✅ 복사 완료! 바로 붙여넣기 하세요"; setTimeout(() => { btn.textContent = orig; }, 2200); }
-    } catch {}
-  }
-
-  document.getElementById("shareHumanBtn")?.addEventListener("click", () => {
-    const elDist = document.getElementById("elementSummaryText")?.textContent || "";
-    shareSite(`2027 정미년 무료 사주 봐봤는데 나는 "${elDist}" 나왔어 👀 너도 한번 해봐!`, document.getElementById("shareHumanBtn"));
-  });
-  document.getElementById("sharePetBtn")?.addEventListener("click", () => {
-    const lp = window._lastPetProfile || { name: "우리 아이" };
-    shareSite(`2027년 ${lp.name} 반려동물 운세 봐봤는데 너무 귀여워 🐾 너희 집 애기도 봐봐!`, document.getElementById("sharePetBtn"));
-  });
-})();
-
-</script>
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 <style>
 /*
   Three things this page could be:
@@ -1596,6 +1217,51 @@ body::after {
     </div>
   </section>
 
+    <div class="mode-switch" role="tablist" aria-label="운세 모드 선택">
+    <button type="button" class="mode-btn is-active" id="modeHumanBtn" role="tab" aria-selected="true">🔮 2027 사람 사주</button>
+    <button type="button" class="mode-btn" id="modePetBtn" role="tab" aria-selected="false">🐾 반려동물 2027 운세</button>
+  </div>
+  <section id="petPanel" class="pet-grid hidden-panel" aria-label="반려동물 2027 운세">
+    <div class="pet-card-box">
+      <h2 style="margin:0 0 14px;font-size:18px;color:#FFF7E4;">🐾 우리 아이 정보 입력</h2>
+      <div style="margin-bottom:12px;">
+        <div style="font-size:12.5px;color:#C7BFA9;margin-bottom:6px;">반려동물 종류</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="mode-btn is-active" id="petCatBtn" style="padding:10px;font-size:13.5px;">🐱 고양이</button>
+          <button type="button" class="mode-btn" id="petDogBtn" style="padding:10px;font-size:13.5px;">🐶 강아지</button>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label for="petNameInput" style="display:block;font-size:12.5px;color:#C7BFA9;margin-bottom:6px;">아이 이름</label>
+        <input id="petNameInput" type="text" placeholder="예: 까뮤, 베니, 초코" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label for="petBirthInput" style="display:block;font-size:12.5px;color:#C7BFA9;margin-bottom:6px;">생일 또는 입양일</label>
+        <input id="petBirthInput" type="date" value="2023-05-15" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;" />
+      </div>
+      <button type="button" id="petAnalyzeBtn" class="save-img-btn" style="width:100%;padding:13px;">🐾 2027 반려동물 운세 보기</button>
+    </div>
+    <div class="pet-card-box" id="petResultBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <h2 id="petResultTitle" style="margin:0;font-size:20px;color:#FFF7E4;">🐱 까뮤의 2027 정미년 운세</h2>
+        <span id="petElementBadge" style="padding:4px 10px;border-radius:999px;background:rgba(226,189,99,0.16);border:1px solid rgba(226,189,99,0.4);color:#F5D78A;font-size:12px;font-weight:700;">따뜻한 불·목 기운</span>
+      </div>
+      <div id="petResultBody"></div>
+      <div id="petProductCard" style="margin-top:14px;padding:14px;border-radius:14px;background:rgba(226,189,99,0.08);border:1px solid rgba(226,189,99,0.34);display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <img id="petProductImg" src="./assets/pet-cat.jpg" alt="반려동물 추천템" style="width:88px;height:88px;object-fit:cover;border-radius:12px;flex-shrink:0;" />
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:11.5px;color:#E2BD63;font-weight:700;margin-bottom:3px;">🍀 2027 우리 아이 복 부르는 인기템</div>
+          <div id="petProductName" style="font-size:14px;font-weight:700;color:#FFF7E4;margin-bottom:6px;">챠오츄르 고양이 버라이어티 간식, 참치, 280g · 11,950원</div>
+          <a id="petProductLink" href="https://link.coupang.com/a/jE2v6HESe4" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#C83E3B;color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;">쿠팡에서 보기 →</a>
+        </div>
+      </div>
+      <p style="margin:8px 0 0;font-size:11px;color:#9B9483;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div class="share-bar">
+        <button type="button" class="save-img-btn" id="savePetImgBtn">📸 운세 이미지로 저장하기</button>
+        <button type="button" class="share-link-btn" id="sharePetBtn">📤 집사 친구한테 공유하기</button>
+      </div>
+    </div>
+  </section>
   <div class="main-grid">
     <!-- Left: Input Form -->
     <section class="panel">
@@ -2389,6 +2055,387 @@ document.getElementById("modalConfirmBtn").addEventListener("click", () => {
 initLuckyTabs();
 renderLucky("목", false);
 runAnalysis(true);
+
+
+
+
+(function initHeroVideo() {
+  const v = document.getElementById("heroIntroVideo");
+  const b = document.getElementById("heroSoundBtn");
+  if (!v || !b) return;
+  b.addEventListener("click", () => {
+    v.muted = !v.muted;
+    b.textContent = v.muted ? "🔊 소리" : "🔇 끄기";
+    if (!v.muted) { try { v.play(); } catch {} }
+  });
+})();
+
+
+// ===== Multi-Category Affiliate Catalog (개운 소품 / 생필품 / 가전·리빙) =====
+const CATEGORY_CATALOG = {
+  decor: {
+    label: "🔮 개운 소품",
+    mok: { name: "모리앤 개운죽 수경재배 세트 (2개입)", price: "16,900원", url: "https://link.coupang.com/a/jEWw99EavQ", img: "./assets/lucky-mok.jpg", tag: "🌿 목 木 · 성장운·재물운", desc: "막힌 기운을 뻗어나가게 해 성장운과 재물운을 부르는 대표 개운 식물이에요.", chips: ["⭐ 리뷰 240+", "🚀 로켓 내일", "🪴 유리병 포함"] },
+    hwa: { name: "클라(KLAR) 천연 가넷 14k 원석팔찌 (4mm)", price: "18,800원", url: "https://link.coupang.com/a/jEWFZrWuSy", img: "./assets/lucky-hwa.jpg", tag: "🔥 화 火 · 활력·인연운", desc: "열정과 붉은 화 기운을 상징하는 천연 가넷 원석이 정미년 인연과 활력을 지켜줍니다.", chips: ["💎 천연 가넷", "🚀 로켓 내일", "✨ 14k 골드볼"] },
+    to:  { name: "설월 백자 달항아리 도자기 오브제 화병", price: "38,660원", url: "https://link.coupang.com/a/jEWNacDaXQ", img: "./assets/lucky-to.jpg", tag: "🏺 토 土 · 재물저장·집안안정", desc: "둥근 보름달 모양의 백자 달항아리는 예로부터 복과 재물을 가두어 담는 길상 오브제예요.", chips: ["🏺 도자기 백자", "🚀 로켓 내일", "🎁 선물상자"] },
+    geum:{ name: "쿠칭아일랜드 오복삼재막이 황동 현관종", price: "26,630원", url: "https://link.coupang.com/a/jEWRS6XOLs", img: "./assets/lucky-geum.jpg", tag: "🔔 금 金 · 액운차단·귀인운", desc: "현관에 걸어두면 맑은 쇳소리로 나쁜 기운을 쫓고 좋은 손님·금전 기운을 불러들입니다.", chips: ["🔔 황동 액막이", "🚀 로켓 내일", "✨ 현관 인테리어"] },
+    su:  { name: "클라(KLAR) 천연 아쿠아마린 14k GF 원석팔찌", price: "19,800원", url: "https://link.coupang.com/a/jEWWw8vCrA", img: "./assets/lucky-su.jpg", tag: "💧 수 水 · 지혜·마음안정", desc: "맑은 바다색 아쿠아마린이 과열된 마음을 식혀주고 차분한 판단력과 유연함을 채워줍니다.", chips: ["💎 천연 아쿠아마린", "🚀 로켓 내일", "✨ 데일리 포인트"] }
+  },
+  life: {
+    label: "🧻 생필품",
+    mok: { name: "크리넥스 코튼처럼 부드러운 프리미엄 미니티슈 카카오프렌즈 6입", price: "8,700원", url: "https://link.coupang.com/a/jE2lizQmlM", img: "./assets/life-mok.jpg", tag: "🌿 목 木 · 깔끔한 일상", desc: "부드러운 코튼 감촉의 데일리 미니티슈! 책상·화장대·차량에 두고 쓰기 딱 좋아요.", chips: ["🧻 230매×6입", "🚀 로켓 내일", "🐻 카카오 에디션"] },
+    hwa: { name: "코코도르 그란데 디퓨저 우디호텔 500ml 2개", price: "13,730원", url: "https://link.coupang.com/a/jE2mYlClMq", img: "./assets/life-hwa.jpg", tag: "🔥 화 火 · 공간 분위기·향기", desc: "집안을 고급 호텔 라운지처럼 따뜻하고 기분 좋게 채워주는 대용량 디퓨저 세트예요.", chips: ["🕯️ 56% 할인중", "🚀 로켓 내일", "💐 500ml×2개"] },
+    to:  { name: "록신 프리미엄 헤링본 호텔 수건 5종 세트 180g 40수 코마사", price: "18,050원", url: "https://link.coupang.com/a/jE2oddxsvk", img: "./assets/life-to.jpg", tag: "🏺 토 土 · 집안 복·포근함", desc: "새해엔 낡은 수건부터 바꾸면 집안 기운이 달라져요. 도톰한 180g 호텔급 5종 세트!", chips: ["🛁 29% 할인중", "🚀 로켓 내일", "✨ 40수 코마사"] },
+    geum:{ name: "코멧 진공 스테인리스 텀블러 세트 블랙 900ml", price: "9,690원", url: "https://link.coupang.com/a/jE2pkNu4ya", img: "./assets/life-geum.jpg", tag: "🔔 금 金 · 결단력·데일리", desc: "단단한 스테인리스 재질과 손잡이·빨대풀세트 구성으로 가성비 최고 900ml 텀블러!", chips: ["🧊 37% 할인중", "🚀 로켓 내일", "🖤 900ml 풀세트"] },
+    su:  { name: "탐사 샘물 2L 12개", price: "5,600원", url: "https://link.coupang.com/a/jE2qdq5Q72", img: "./assets/life-su.jpg", tag: "💧 수 水 · 수분·순환", desc: "집에 떨어지면 안 되는 필수 생수! 물 기운 부족할 때 가장 실속 있게 챙기기 좋아요.", chips: ["💧 43% 할인중", "🚀 로켓 내일", "📦 2L×12병"] }
+  },
+  tech: {
+    label: "🔌 가전·리빙",
+    mok: { name: "홈플래닛 블루라이트 차단 LED 학습용 스탠드 화이트", price: "8,590원", url: "https://link.coupang.com/a/jE2q3FdZvM", img: "./assets/tech-mok.jpg", tag: "🌿 목 木 · 눈건강·집중운", desc: "목 기운(눈·피로)을 지켜주는 블루라이트 차단 LED 스탠드. 공부·업무 책상에 강추!", chips: ["💡 36% 할인중", "🚀 로켓 내일", "👀 시력 보호"] },
+    hwa: { name: "키친아트 솔리드 전기주전자 KAEK-B1500FT", price: "10,400원", url: "https://link.coupang.com/a/jE2rZOMFbw", img: "./assets/tech-hwa.jpg", tag: "🔥 화 火 · 따뜻한 차·활력", desc: "아침마다 따뜻한 물과 차 한 잔으로 정미년 화 기운을 부드럽게 깨워주는 전기포트!", chips: ["☕ 59% 할인중", "🚀 로켓 내일", "⚡ 1.5L 실용형"] },
+    to:  { name: "HanilMedical 탄소열선 고급 전기요 HL-D205(25) S", price: "24,900원", url: "https://link.coupang.com/a/jE2tgS6WnQ", img: "./assets/tech-to.jpg", tag: "🏺 토 土 · 숙면·건강", desc: "겨울철 몸을 따뜻하게 데워주어 흙(토)처럼 든든한 휴식을 돕는 탄소열선 전기요!", chips: ["🛏️ 66% 할인중", "🚀 로켓 내일", "🔥 탄소열선"] },
+    geum:{ name: "RUMOOR 맥세이프 무선 보조배터리 10000mAh W5Pro", price: "19,900원", url: "https://link.coupang.com/a/jE2uaZI7qu", img: "./assets/tech-geum.jpg", tag: "🔔 금 金 · 실행력·스마트", desc: "아이폰·갤럭시 모두 딱 붙는 10000mAh 맥세이프 고속충전 보조배터리! 외출 필수템.", chips: ["🔋 83% 할인중", "⚡ PD 고속충전", "🧲 맥세이프"] },
+    su:  { name: "오아 듀얼미스트 미니 무선 초음파 가습기", price: "27,800원", url: "https://link.coupang.com/a/jE2u6rearY", img: "./assets/tech-su.jpg", tag: "💧 수 水 · 촉촉한 순환", desc: "건조한 겨울 사무실·침실 공기를 촉촉한 수 기운으로 채워주는 무선 듀얼 가습기!", chips: ["💨 36% 할인중", "🚀 로켓 내일", "🔋 무선 휴대용"] }
+  }
+};
+
+let currentPartnerCategory = "decor";
+
+function applyCategoryCatalog(cat) {
+  currentPartnerCategory = cat;
+  const data = CATEGORY_CATALOG[cat] || CATEGORY_CATALOG.decor;
+  document.querySelectorAll(".cat-tab").forEach((b) => {
+    b.classList.toggle("is-active", b.dataset.cat === cat);
+  });
+  // Update the active featured card & 5-grid from CATEGORY_CATALOG
+  const activeTab = document.querySelector(".lucky-tab.is-active");
+  const el = activeTab ? activeTab.dataset.el : "mok";
+  const item = data[el] || data.mok;
+  const img = document.getElementById("luckyImg");
+  const badge = document.getElementById("luckyElBadge");
+  const nameEl = document.getElementById("luckyName");
+  const descEl = document.getElementById("luckyDesc");
+  const chipsEl = document.getElementById("luckyChips");
+  const btn = document.getElementById("luckyBtn");
+  if (img) { img.src = item.img; img.alt = item.name; }
+  if (badge) badge.textContent = item.tag;
+  if (nameEl) nameEl.textContent = `${item.name} · ${item.price}`;
+  if (descEl) descEl.textContent = item.desc;
+  if (chipsEl) chipsEl.innerHTML = item.chips.map((c) => `<span class="lucky-chip">${c}</span>`).join("");
+  if (btn) btn.href = item.url;
+
+  const grid = document.getElementById("luckyAllGrid");
+  if (grid) {
+    const order = ["mok", "hwa", "to", "geum", "su"];
+    const labels = { mok: "🌿 목 木", hwa: "🔥 화 火", to: "🏺 토 土", geum: "🔔 금 金", su: "💧 수 水" };
+    grid.innerHTML = order.map((k) => {
+      const it = data[k];
+      return `<a class="lucky-mini-card" href="${it.url}" target="_blank" rel="noopener noreferrer">
+        <img src="${it.img}" alt="${it.name}" loading="lazy" />
+        <div class="lucky-mini-el">${labels[k]}</div>
+        <div class="lucky-mini-name">${it.name} · ${it.price}</div>
+        <span class="lucky-mini-cta">쿠팡에서 보기 →</span>
+      </a>`;
+    }).join("");
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const ct = e.target.closest(".cat-tab");
+  if (ct && ct.dataset.cat) {
+    applyCategoryCatalog(ct.dataset.cat);
+    return;
+  }
+  const lt = e.target.closest(".lucky-tab");
+  if (lt && lt.dataset.el) {
+    setTimeout(() => applyCategoryCatalog(currentPartnerCategory), 10);
+  }
+});
+
+// ===== Save Result Image with 운명서당 Watermark =====
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, w, h, r);
+  } else {
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+  }
+  ctx.closePath();
+}
+
+function showImagePreviewModal(dataUrl, filename) {
+  let modal = document.getElementById("imgSaveModal");
+  if (modal) modal.remove();
+  modal = document.createElement("div");
+  modal.id = "imgSaveModal";
+  modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(5,6,14,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;";
+  modal.innerHTML = `
+    <div style="max-width:360px;width:100%;background:#13172b;border:1px solid rgba(226,189,99,0.5);border-radius:18px;padding:14px;text-align:center;">
+      <div style="font-size:13px;color:#F5E0A6;font-weight:700;margin-bottom:8px;">📸 이미지를 꾹 눌러 '사진에 저장'하거나 아래 버튼을 누르세요!</div>
+      <img src="${dataUrl}" alt="운명서당 사주 결과 카드" style="width:100%;max-height:60vh;object-fit:contain;border-radius:12px;border:1px solid rgba(226,189,99,0.3);margin-bottom:10px;" />
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <a href="${dataUrl}" download="${filename}" style="flex:1;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#E2BD63,#C6923A);color:#16120B;font-weight:800;font-size:13px;text-decoration:none;">⬇️ 파일 저장</a>
+        <button type="button" id="closeImgModalBtn" style="padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">닫기</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  document.getElementById("closeImgModalBtn")?.addEventListener("click", () => modal.remove());
+  modal.addEventListener("click", (ev) => { if (ev.target === modal) modal.remove(); });
+}
+
+function downloadFortuneCard(opts) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 1220;
+  const ctx = canvas.getContext("2d");
+
+  const grad = ctx.createLinearGradient(0, 0, 900, 1220);
+  grad.addColorStop(0, "#121528");
+  grad.addColorStop(0.55, "#1E1220");
+  grad.addColorStop(1, "#090B14");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 900, 1220);
+
+  ctx.strokeStyle = "rgba(226, 189, 99, 0.72)";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(28, 28, 844, 1164);
+  ctx.strokeStyle = "rgba(226, 189, 99, 0.25)";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(42, 42, 816, 1136);
+
+  ctx.fillStyle = "#B93836";
+  drawRoundedRect(ctx, 70, 72, 92, 92, 16);
+  ctx.fill();
+  ctx.strokeStyle = "#F5D78A";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#FFF7E4";
+  ctx.font = "bold 28px serif";
+  ctx.textAlign = "center";
+  ctx.fillText("운명", 116, 113);
+  ctx.fillText("서당", 116, 147);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#E2BD63";
+  ctx.font = "bold 22px sans-serif";
+  ctx.fillText("2027 정미년(丁未年) 특별 감정서", 184, 108);
+  ctx.fillStyle = "#FFF7E4";
+  ctx.font = "bold 36px serif";
+  ctx.fillText(opts.title, 184, 154);
+
+  ctx.fillStyle = "rgba(226, 189, 99, 0.16)";
+  drawRoundedRect(ctx, 70, 198, 760, 56, 28);
+  ctx.fill();
+  ctx.fillStyle = "#F5E0A6";
+  ctx.font = "bold 24px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(opts.subtitle, 450, 235);
+
+  let y = 290;
+  ctx.textAlign = "left";
+  opts.sections.forEach((sec) => {
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    drawRoundedRect(ctx, 70, y, 760, 196, 18);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(226, 189, 99, 0.25)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#F5D78A";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText(sec.heading, 98, y + 44);
+
+    ctx.fillStyle = "#EAE4D7";
+    ctx.font = "22px sans-serif";
+    const words = sec.body.split("");
+    let line = "";
+    let ly = y + 86;
+    for (let i = 0; i < words.length; i++) {
+      const test = line + words[i];
+      if (ctx.measureText(test).width > 700) {
+        ctx.fillText(line, 98, ly);
+        line = words[i];
+        ly += 34;
+        if (ly > y + 178) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && ly <= y + 180) ctx.fillText(line, 98, ly);
+    y += 218;
+  });
+
+  ctx.fillStyle = "rgba(226, 189, 99, 0.15)";
+  ctx.fillRect(70, 1085, 760, 2);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#E2BD63";
+  ctx.font = "bold 24px serif";
+  ctx.fillText("🔮 운명서당 · 運明書堂", 450, 1132);
+  ctx.fillStyle = "#C7BFA9";
+  ctx.font = "19px sans-serif";
+  ctx.fillText("vzr65hkn97-source.github.io/saju-fortune", 450, 1166);
+
+  const dataUrl = canvas.toDataURL("image/png");
+  const filename = opts.filename || "unmyeong-saju-2027.png";
+  // Trigger download AND show preview modal (works 100% on iPhone Safari / Kakao / Threads in-app browser!)
+  try {
+    const link = document.createElement("a");
+    link.download = filename;
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } catch {}
+  showImagePreviewModal(dataUrl, filename);
+}
+
+// ===== Mode Switch & Pet Fortune Logic =====
+(function initModesAndPet() {
+  const humanBtn = document.getElementById("modeHumanBtn");
+  const petBtn = document.getElementById("modePetBtn");
+  const mainEl = document.querySelector(".main-grid");
+  const petPanel = document.getElementById("petPanel");
+  const shareHumanBar = document.getElementById("humanShareBar");
+
+  if (humanBtn && petBtn && mainEl && petPanel) {
+    humanBtn.addEventListener("click", () => {
+      humanBtn.classList.add("is-active");
+      petBtn.classList.remove("is-active");
+      mainEl.classList.remove("hidden-panel");
+      petPanel.classList.add("hidden-panel");
+    });
+    petBtn.addEventListener("click", () => {
+      petBtn.classList.add("is-active");
+      humanBtn.classList.remove("is-active");
+      mainEl.classList.add("hidden-panel");
+      petPanel.classList.remove("hidden-panel");
+    });
+  }
+
+  let petType = "cat";
+  const catBtn = document.getElementById("petCatBtn");
+  const dogBtn = document.getElementById("petDogBtn");
+  const petNameInput = document.getElementById("petNameInput");
+  const petBirthInput = document.getElementById("petBirthInput");
+  const petAnalyzeBtn = document.getElementById("petAnalyzeBtn");
+
+  function renderPetFortune() {
+    const name = (petNameInput?.value || "").trim() || (petType === "cat" ? "까뮤" : "초코");
+    const bVal = petBirthInput?.value || "2023-05-15";
+    const seed = bVal.split("-").reduce((a, b) => a + Number(b || 0), 0);
+    const profiles = [
+      { badge: "🌿 생기발랄 목(木) 기운", luck: "산책·창밖 구경·새 장난감에 반응이 폭발하는 호기심 대장!", health: "눈곱·피부 컨디션만 가볍게 살펴주시면 사계절 내내 쌩쌩해요.", bond: "집사가 말 걸어줄 때 유독 귀를 쫑긋하며 2027년 애교 지수가 최고조에 달해요." },
+      { badge: "🔥 사랑둥이 화(火) 기운", luck: "2027년 정미년의 따뜻한 불 기운과 찰떡! 집사 껌딱지 예약이에요.", health: "수분 섭취만 신경 써주시면 활동량도 좋고 털 윤기도 반짝반짝해져요.", bond: "집사에게 좋은 기운과 재물복을 물어다 주는 작은 복덩이 역할을 톡톡히 합니다." },
+      { badge: "🏺 듬직한 토(土) 기운", luck: "먹성도 좋고 잠자리도 편안해지는 안정감 넘치는 한 해예요.", health: "체중 관리와 적당한 우다다·터그놀이로 활력을 유지해 주세요.", bond: "집사가 지칠 때마다 옆에 조용히 와서 기대어주는 최고의 힐링 요정!" },
+      { badge: "🔔 도도·똑똑 금(金) 기운", luck: "눈치가 100단이라 집사 기분을 귀신같이 알아채는 천재 모드!", health: "치아·잇몸 관리와 정기 브러싱을 챙겨주시면 2027년 병원 갈 일이 쑥 줄어요.", bond: "간식 줄 때마다 2027년 집사의 금전운도 함께 올라가는 기분 좋은 케미!" },
+      { badge: "💧 순둥·힐링 수(水) 기운", luck: "물 흐르듯 순하고 적응력이 최고조로 올라가 새 환경도 거뜬해요.", health: "음수량 체크와 따뜻한 잠자리만 챙겨주시면 최상의 컨디션을 유지해요.", bond: "집사 목소리만 들어도 마음이 사르르 녹아드는 평온한 2027년이 됩니다." }
+    ];
+    const p = profiles[seed % profiles.length];
+    const icon = petType === "cat" ? "🐱" : "🐶";
+    document.getElementById("petResultTitle").textContent = `${icon} ${name}의 2027 정미년 운세`;
+    document.getElementById("petElementBadge").textContent = p.badge;
+    document.getElementById("petResultBody").innerHTML = `
+      <div class="pet-result-section"><strong>✨ 2027 총운 · 우리 아이 기질</strong>${p.luck}</div>
+      <div class="pet-result-section"><strong>🩺 2027 건강·케어 포인트</strong>${p.health}</div>
+      <div class="pet-result-section"><strong>💞 집사와의 2027 찰떡 케미</strong>${p.bond}</div>
+    `;
+    const prodImg = document.getElementById("petProductImg");
+    const prodName = document.getElementById("petProductName");
+    const prodLink = document.getElementById("petProductLink");
+    if (petType === "cat") {
+      prodImg.src = "./assets/pet-cat.jpg";
+      prodName.textContent = "챠오츄르 고양이 버라이어티 간식, 참치, 280g · 11,950원";
+      prodLink.href = "https://link.coupang.com/a/jE2v6HESe4";
+    } else {
+      prodImg.src = "./assets/pet-dog.jpg";
+      prodName.textContent = "그리니즈 강아지 덴탈껌, 티니 오리지널, 170g · 9,800원";
+      prodLink.href = "https://link.coupang.com/a/jE2w3ZPROC";
+    }
+    window._lastPetProfile = { icon, name, badge: p.badge, p };
+  }
+
+  if (catBtn && dogBtn) {
+    catBtn.addEventListener("click", () => {
+      petType = "cat";
+      catBtn.classList.add("is-active");
+      dogBtn.classList.remove("is-active");
+      renderPetFortune();
+    });
+    dogBtn.addEventListener("click", () => {
+      petType = "dog";
+      dogBtn.classList.add("is-active");
+      catBtn.classList.remove("is-active");
+      renderPetFortune();
+    });
+  }
+  if (petAnalyzeBtn) petAnalyzeBtn.addEventListener("click", renderPetFortune);
+  renderPetFortune();
+
+  // Save & Share buttons
+  document.getElementById("saveHumanImgBtn")?.addEventListener("click", () => {
+    const title = document.getElementById("pillarTitle")?.textContent || "방문자님의 사주 원국";
+    const sub = document.getElementById("pillarMeta")?.textContent || "2027 정미년 운명서당";
+    const sum = document.getElementById("freeSummary")?.innerText?.slice(0, 110) || "2027 정미년 나만의 흐름을 확인하세요.";
+    const elDist = document.getElementById("elementSummaryText")?.textContent || "오행 밸런스 분석";
+    downloadFortuneCard({
+      title,
+      subtitle: sub,
+      filename: "unmyeong-saju-2027.png",
+      sections: [
+        { heading: "⚖️ 오행 분포 & 부족한 기운", body: elDist },
+        { heading: "📜 2027 정미년 핵심 풀이", body: sum.replace(/
++/g, " ") },
+        { heading: "🍀 2027 행운 가이드", body: "운명서당에서 1~12월 월별 운세와 내 사주 맞춤 개운 아이템까지 무료로 확인해 보세요!" }
+      ]
+    });
+  });
+
+  document.getElementById("savePetImgBtn")?.addEventListener("click", () => {
+    const lp = window._lastPetProfile || { icon: "🐱", name: "까뮤", badge: "화 기운", p: { luck: "", health: "", bond: "" } };
+    downloadFortuneCard({
+      title: `${lp.icon} ${lp.name}의 2027 운세`,
+      subtitle: lp.badge,
+      filename: `unmyeong-pet-${lp.name}-2027.png`,
+      sections: [
+        { heading: "✨ 2027 총운 · 우리 아이 기질", body: lp.p.luck },
+        { heading: "🩺 2027 건강·케어 포인트", body: lp.p.health },
+        { heading: "💞 집사와의 2027 찰떡 케미", body: lp.p.bond }
+      ]
+    });
+  });
+
+  async function shareSite(text) {
+    const url = "https://vzr65hkn97-source.github.io/saju-fortune/";
+    if (navigator.share) {
+      try { await navigator.share({ title: "운명서당 · 2027 정미년 무료 사주", text, url }); return; } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}
+${url}`);
+      const btn = document.activeElement; if (btn && btn.tagName === "BUTTON") { const orig = btn.textContent; btn.textContent = "✅ 복사 완료! 바로 붙여넣기 하세요"; setTimeout(() => { btn.textContent = orig; }, 2200); }
+    } catch {}
+  }
+
+  document.getElementById("shareHumanBtn")?.addEventListener("click", () => {
+    const elDist = document.getElementById("elementSummaryText")?.textContent || "";
+    shareSite(`2027 정미년 무료 사주 봐봤는데 나는 "${elDist}" 나왔어 👀 너도 한번 해봐!`, document.getElementById("shareHumanBtn"));
+  });
+  document.getElementById("sharePetBtn")?.addEventListener("click", () => {
+    const lp = window._lastPetProfile || { name: "우리 아이" };
+    shareSite(`2027년 ${lp.name} 반려동물 운세 봐봤는데 너무 귀여워 🐾 너희 집 애기도 봐봐!`, document.getElementById("sharePetBtn"));
+  });
+})();
+
+
 </script>
 </body>
 </html>
