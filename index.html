@@ -1233,7 +1233,7 @@ body::after {
       </div>
       <div style="margin-bottom:12px;">
         <label for="petNameInput" style="display:block;font-size:12.5px;color:#C7BFA9;margin-bottom:6px;">아이 이름</label>
-        <input id="petNameInput" type="text" placeholder="예: 까뮤, 베니, 초코" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;" />
+        <input id="petNameInput" type="text" placeholder="예: 나나, 토토, 까망이" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(226,189,99,0.28);background:#0c1020;color:#fff;font-size:14px;" />
       </div>
       <div style="margin-bottom:14px;">
         <label for="petBirthInput" style="display:block;font-size:12.5px;color:#C7BFA9;margin-bottom:6px;">생일 또는 입양일</label>
@@ -1243,7 +1243,7 @@ body::after {
     </div>
     <div class="pet-card-box" id="petResultBox">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <h2 id="petResultTitle" style="margin:0;font-size:20px;color:#FFF7E4;">🐱 까뮤의 2027 정미년 운세</h2>
+        <h2 id="petResultTitle" style="margin:0;font-size:20px;color:#FFF7E4;">🐱 나나의 2027 정미년 운세</h2>
         <span id="petElementBadge" style="padding:4px 10px;border-radius:999px;background:rgba(226,189,99,0.16);border:1px solid rgba(226,189,99,0.4);color:#F5D78A;font-size:12px;font-weight:700;">따뜻한 불·목 기운</span>
       </div>
       <div id="petResultBody"></div>
@@ -2329,29 +2329,59 @@ function downloadFortuneCard(opts) {
   const petAnalyzeBtn = document.getElementById("petAnalyzeBtn");
 
   function renderPetFortune() {
-    const name = (petNameInput?.value || "").trim() || (petType === "cat" ? "까뮤" : "초코");
+    const name = (petNameInput?.value || "").trim() || (petType === "cat" ? "나나" : "토토");
     const bVal = petBirthInput?.value || "2023-05-15";
     const seed = bVal.split("-").reduce((a, b) => a + Number(b || 0), 0);
+    const isCat = petType === "cat";
+    const treatNote = isCat
+      ? "특히 2027년에는 수분·입맛 기운이 한 해 컨디션을 좌우하는 만큼, 그냥 사료만 주시기보다 기호성 좋고 수분 보충까지 되는 **참치 버라이어티 간식 루틴**을 챙겨주시면 아이의 기분과 집사의 횡재운이 함께 확 트입니다."
+      : "특히 2027년에는 구강·저작 스트레스 해소가 컨디션의 핵심이라, 산책 후 보상 루틴으로 **덴탈껌 씹는 시간**을 꼭 챙겨주시면 치석 예방은 물론 아이의 활력과 집사의 재물운이 나란히 상승합니다.";
+
     const profiles = [
-      { badge: "🌿 생기발랄 목(木) 기운", luck: "산책·창밖 구경·새 장난감에 반응이 폭발하는 호기심 대장!", health: "눈곱·피부 컨디션만 가볍게 살펴주시면 사계절 내내 쌩쌩해요.", bond: "집사가 말 걸어줄 때 유독 귀를 쫑긋하며 2027년 애교 지수가 최고조에 달해요." },
-      { badge: "🔥 사랑둥이 화(火) 기운", luck: "2027년 정미년의 따뜻한 불 기운과 찰떡! 집사 껌딱지 예약이에요.", health: "수분 섭취만 신경 써주시면 활동량도 좋고 털 윤기도 반짝반짝해져요.", bond: "집사에게 좋은 기운과 재물복을 물어다 주는 작은 복덩이 역할을 톡톡히 합니다." },
-      { badge: "🏺 듬직한 토(土) 기운", luck: "먹성도 좋고 잠자리도 편안해지는 안정감 넘치는 한 해예요.", health: "체중 관리와 적당한 우다다·터그놀이로 활력을 유지해 주세요.", bond: "집사가 지칠 때마다 옆에 조용히 와서 기대어주는 최고의 힐링 요정!" },
-      { badge: "🔔 도도·똑똑 금(金) 기운", luck: "눈치가 100단이라 집사 기분을 귀신같이 알아채는 천재 모드!", health: "치아·잇몸 관리와 정기 브러싱을 챙겨주시면 2027년 병원 갈 일이 쑥 줄어요.", bond: "간식 줄 때마다 2027년 집사의 금전운도 함께 올라가는 기분 좋은 케미!" },
-      { badge: "💧 순둥·힐링 수(水) 기운", luck: "물 흐르듯 순하고 적응력이 최고조로 올라가 새 환경도 거뜬해요.", health: "음수량 체크와 따뜻한 잠자리만 챙겨주시면 최상의 컨디션을 유지해요.", bond: "집사 목소리만 들어도 마음이 사르르 녹아드는 평온한 2027년이 됩니다." }
+      {
+        badge: "🌿 생기발랄 목(木) 기운",
+        luck: `${name}는 2027년 정미년의 따뜻한 불꽃 기운을 만나 호기심과 생명력이 폭발하는 한 해를 보냅니다. 상반기(2~5월)에는 창밖 구경, 새로운 장난감, 낯선 소리에도 눈을 반짝이며 집안을 활기차게 채워줄 거예요. 하반기로 갈수록 차분하게 집사 곁을 지키는 의젓한 모습까지 더해져 집안에 웃음이 끊이지 않는 복덩이 해가 됩니다.`,
+        health: `목(木) 기운이 강한 해에는 눈곱·눈물 자국, 피모 컨디션, 환절기 면역력을 가볍게 챙겨주는 것이 좋습니다. 하루 10분 이상 장난감 놀이로 뻗어나가는 에너지를 풀어주시고, 식사 후에는 아래 추천 개운 간식으로 입맛과 수분을 꼭 채워주세요.`,
+        bond: `2027년 ${name}와 집사님의 궁합 점수는 **98점**! 집사님이 말 걸어줄 때 유독 귀를 쫑긋거리며 대답해 주는 교감력이 최고조에 달합니다. ${treatNote}`
+      },
+      {
+        badge: "🔥 사랑둥이 화(火) 기운",
+        luck: `${name}는 2027년 정미년과 똑같은 따뜻한 불(火) 기운이 겹쳐 집사 껌딱지 지수가 역대 최고로 올라가는 해예요! 혼자 두면 서운해할 수 있지만, 집사가 집에 들어오는 순간부터 발라당 애교와 꾹꾹이·꼬리 흔들기로 피로를 단번에 녹여줍니다. 올해 우리 집 분위기를 가장 밝게 데워주는 행복 발전소예요.`,
+        health: `열정이 넘치고 활동량이 늘어나는 만큼, 5~8월 더위가 오기 전부터 **수분 섭취와 입안 컨디션**을 신경 써주셔야 합니다. ${treatNote}`,
+        bond: `${name}는 예로부터 '집에 들어오는 나쁜 기운을 태우고 재물복을 부르는' 불의 수호자 역할을 합니다. 아이에게 맛있는 보상 간식을 챙겨줄수록 집사님의 직장·사업·계약운도 따뜻하게 풀리는 찰떡 케미입니다!`
+      },
+      {
+        badge: "🏺 듬직한 토(土) 기운",
+        luck: `2027년 ${name}의 키워드는 '편안함과 안정감'입니다. 예민했던 부분도 한결 누그러지고, 먹성도 좋아지며 햇볕 드는 자리에서 깊고 달콤한 낮잠을 즐기는 평화로운 한 해가 돼요. 집안에 새로운 물건이나 가구가 들어와도 빠르게 자기 자리로 흡수하는 대범함까지 보여줍니다.`,
+        health: `먹는 걸 워낙 좋아하고 편안히 쉬는 기운이 강해지는 해라, **적당한 체중 관리와 치아·구강 케어**가 가장 중요합니다. ${treatNote}`,
+        bond: `집사님이 지치거나 마음이 복잡한 날, 아무 말 없이 조용히 다가와 몸을 기대어주는 최고의 힐링 요정이에요. ${name}가 편안해할수록 집사님의 금전 저장운(통장 잔고)도 차곡차곡 쌓이는 기운입니다.`
+      },
+      {
+        badge: "🔔 도도·똑똑 금(金) 기운",
+        luck: `2027년 ${name}는 눈치 100단 천재 모드가 제대로 켜지는 해입니다! 집사님의 기분, 외출 준비, 간식 봉지 소리까지 귀신같이 알아채고 원하는 걸 정확히 요구해요. 겉으론 도도해 보여도 속으론 집사를 세상에서 제일 믿고 따르는 츤데레 매력이 절정에 달합니다.`,
+        health: `금(金) 기운이 도는 해에는 **치아·잇몸 관리와 정기 브러싱, 호흡기 건조 케어**를 챙겨주시면 2027년 병원 갈 일이 눈에 띄게 줄어듭니다. ${treatNote}`,
+        bond: `금 기운의 아이는 집사에게 **귀인과 횡재수**를 연결해 주는 복고양이·복강아지예요! 아이 기분이 좋을수록 집사님에게도 뜻밖의 좋은 소식이나 보너스 운이 따라옵니다.`
+      },
+      {
+        badge: "💧 순둥·힐링 수(水) 기운",
+        luck: `물 흐르듯 순하고 영리하게 적응하는 2027년이 됩니다. 낯선 손님이 오거나 계절이 바뀌어도 크게 스트레스받지 않고 유연하게 넘기며, 특유의 맑고 촉촉한 눈망울로 보는 사람마다 마음을 무장해제시키는 매력 부자예요. 하반기(9~12월)에는 애교가 한층 더 깊어집니다.`,
+        health: `수(水) 기운의 아이는 **음수량 체크와 포근한 잠자리, 기호성 높은 간식으로 스트레스 풀어주기**가 건강 비결이에요. ${treatNote}`,
+        bond: `집사님의 목소리 톤만 들어도 마음을 다 읽는 소울메이트! 2027년에는 ${name}와 눈을 맞추고 간식을 나눠 먹는 작은 루틴이 집안 전체의 화목과 재물 흐름을 부드럽게 열어줍니다.`
+      }
     ];
     const p = profiles[seed % profiles.length];
-    const icon = petType === "cat" ? "🐱" : "🐶";
+    const icon = isCat ? "🐱" : "🐶";
     document.getElementById("petResultTitle").textContent = `${icon} ${name}의 2027 정미년 운세`;
     document.getElementById("petElementBadge").textContent = p.badge;
     document.getElementById("petResultBody").innerHTML = `
       <div class="pet-result-section"><strong>✨ 2027 총운 · 우리 아이 기질</strong>${p.luck}</div>
-      <div class="pet-result-section"><strong>🩺 2027 건강·케어 포인트</strong>${p.health}</div>
-      <div class="pet-result-section"><strong>💞 집사와의 2027 찰떡 케미</strong>${p.bond}</div>
+      <div class="pet-result-section"><strong>🩺 2027 건강·컨디션 케어 포인트</strong>${p.health}</div>
+      <div class="pet-result-section"><strong>💞 집사와의 2027 찰떡 케미 & 복 부르는 루틴</strong>${p.bond}</div>
     `;
     const prodImg = document.getElementById("petProductImg");
     const prodName = document.getElementById("petProductName");
     const prodLink = document.getElementById("petProductLink");
-    if (petType === "cat") {
+    if (isCat) {
       prodImg.src = "./assets/pet-cat.jpg";
       prodName.textContent = "챠오츄르 고양이 버라이어티 간식, 참치, 280g · 11,950원";
       prodLink.href = "https://link.coupang.com/a/jE2v6HESe4";
@@ -2399,7 +2429,7 @@ function downloadFortuneCard(opts) {
   });
 
   document.getElementById("savePetImgBtn")?.addEventListener("click", () => {
-    const lp = window._lastPetProfile || { icon: "🐱", name: "까뮤", badge: "화 기운", p: { luck: "", health: "", bond: "" } };
+    const lp = window._lastPetProfile || { icon: "🐱", name: "나나", badge: "화 기운", p: { luck: "", health: "", bond: "" } };
     downloadFortuneCard({
       title: `${lp.icon} ${lp.name}의 2027 운세`,
       subtitle: lp.badge,
