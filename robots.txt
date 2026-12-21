@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vzr65hkn97-source.github.io/saju-fortune/sitemap.xml
