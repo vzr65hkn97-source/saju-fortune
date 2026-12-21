@@ -933,8 +933,7 @@ body::after {
       background:
         radial-gradient(circle at 30% 40%, rgba(226, 189, 99, 0.12), transparent 45%),
         radial-gradient(circle at 75% 60%, rgba(180, 62, 92, 0.14), transparent 45%);
-      filter: blur(26px);
-      animation: dreamFloat 9s ease-in-out infinite;
+      opacity: 0.7;
       pointer-events: none;
     }
     .intro-orb {
@@ -976,7 +975,7 @@ body::after {
       background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmerText 8s ease infinite;
+      
       word-break: keep-all;
       max-width: 82%;
     }
@@ -1038,7 +1037,7 @@ body::after {
       line-height: 1.58;
       color: #EAE4D7;
       word-break: keep-all;
-      backdrop-filter: blur(6px);
+      
     }
     .intro-point strong {
       display: block;
@@ -1137,7 +1136,7 @@ body::after {
   <!-- Opening Video Splash -->
   <div class="intro-splash" id="introSplash" role="dialog" aria-label="운명서당 오프닝">
     <div class="splash-frame">
-      <video id="splashVideo" src="./assets/intro-promo.mp4" autoplay muted playsinline preload="auto"></video>
+      <video id="splashVideo" src="./assets/intro-promo.mp4" poster="./assets/intro-poster.jpg" autoplay muted playsinline preload="metadata"></video>
       <div class="splash-caption">
         <strong>🔮 운명서당 · 2027 정미년</strong>
         <span>별빛 아래 나만의 사주 명식을 열어보세요</span>
