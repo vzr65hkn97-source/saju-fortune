@@ -856,37 +856,126 @@ body::after {
     .lucky-mini-cta { font-size: 11.5px; font-weight: 700; color: #F5E0A6; margin-top: 2px; }
 
   
+    @keyframes dreamFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.72; }
+      50% { transform: translateY(-8px) scale(1.06); opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
     .intro-hero {
       position: relative;
-      margin: 0 0 18px;
-      padding: 20px 22px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(24, 29, 52, 0.88), rgba(14, 17, 32, 0.92));
-      border: 1px solid rgba(226, 189, 99, 0.34);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 240, 200, 0.08);
+      overflow: hidden;
+      margin: 0 0 22px;
+      padding: 28px 26px 24px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(226, 189, 99, 0.22), transparent 42%),
+        radial-gradient(circle at 14% 82%, rgba(166, 52, 62, 0.24), transparent 46%),
+        radial-gradient(circle at 50% 0%, rgba(82, 68, 158, 0.26), transparent 60%),
+        linear-gradient(145deg, rgba(16, 19, 38, 0.96), rgba(9, 11, 22, 0.98));
+      border: 1px solid rgba(226, 189, 99, 0.48);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(226, 189, 99, 0.12),
+        inset 0 1px 0 rgba(255, 240, 200, 0.16);
     }
+    .intro-aurora {
+      position: absolute;
+      inset: -40% -20%;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(226, 189, 99, 0.12), transparent 45%),
+        radial-gradient(circle at 75% 60%, rgba(180, 62, 92, 0.14), transparent 45%);
+      filter: blur(26px);
+      animation: dreamFloat 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .intro-orb {
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      width: 118px;
+      height: 118px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .intro-orb svg.ring {
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 46s linear infinite;
+    }
+    .intro-content { position: relative; z-index: 2; }
     .intro-eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(226, 189, 99, 0.14);
+      border: 1px solid rgba(226, 189, 99, 0.36);
       font-size: 12px;
       font-weight: 700;
-      color: #E2BD63;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
+      color: #F5E0A6;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
     }
     .intro-title {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-family: "Noto Serif KR", "Hahmlet", serif;
-      font-size: clamp(19px, 2.6vw, 24px);
+      font-size: clamp(21px, 3vw, 28px);
       line-height: 1.42;
-      color: #FFF7E4;
+      font-weight: 800;
+      background: linear-gradient(90deg, #FFF7E4, #F5D78A, #FFD9C0, #FFF7E4);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 8s ease infinite;
       word-break: keep-all;
+      max-width: 82%;
     }
     .intro-lead {
-      margin: 0 0 14px;
-      font-size: 14px;
-      line-height: 1.7;
-      color: #D6D0C4;
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #E2DCD0;
       word-break: keep-all;
+      max-width: 680px;
+    }
+    .intro-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .intro-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #E2BD63, #C6923A);
+      color: #16120B;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(226, 189, 99, 0.32);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .intro-cta-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(226, 189, 99, 0.45); }
+    .intro-sub-pill {
+      font-size: 12px;
+      color: #C7BFA9;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
     }
     .intro-points {
       display: grid;
@@ -895,17 +984,20 @@ body::after {
     }
     @media (max-width: 760px) {
       .intro-points { grid-template-columns: 1fr; }
-      .intro-hero { padding: 16px; }
+      .intro-hero { padding: 20px 16px 18px; }
+      .intro-title { max-width: 100%; }
+      .intro-orb { width: 82px; height: 82px; right: 10px; top: 10px; opacity: 0.42; }
     }
     .intro-point {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(226, 189, 99, 0.18);
-      border-radius: 12px;
-      padding: 11px 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(226, 189, 99, 0.24);
+      border-radius: 13px;
+      padding: 12px 13px;
       font-size: 13px;
-      line-height: 1.55;
-      color: #E5DFD2;
+      line-height: 1.58;
+      color: #EAE4D7;
       word-break: keep-all;
+      backdrop-filter: blur(6px);
     }
     .intro-point strong {
       display: block;
@@ -930,23 +1022,42 @@ body::after {
   </header>
 
   <section class="intro-hero" aria-label="2027 정미년 운명서당 소개">
-    <span class="intro-eyebrow">🕯️ 2027 정미년(丁未年) · 붉은 촛불과 결실의 해</span>
-    <h2 class="intro-title">운명은 정해져 있지 않지만,<br>흐름을 먼저 읽은 사람에겐 길이 보입니다</h2>
-    <p class="intro-lead">
-      다가오는 2027년 정미년은 하늘의 은은한 불꽃 <strong>정화(丁)</strong>와 땅의 결실 <strong>미토(未)</strong>가 만나, 그동안 공들여 온 일이 현실의 성과로 익어가는 전환점의 해입니다.
-    </p>
-    <div class="intro-points">
-      <div class="intro-point">
-        <strong>🔮 왜 사주를 봐야 할까요?</strong>
-        타고난 기질과 내게 <strong>부족한 오행 1가지</strong>만 알아도, 힘쓸 때와 쉬어갈 때가 선명해집니다.
+    <div class="intro-aurora" aria-hidden="true"></div>
+    <div class="intro-orb" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="54" stroke="#E2BD63" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.65"/>
+        <circle cx="60" cy="60" r="42" stroke="#F5E0A6" stroke-width="0.7" opacity="0.45"/>
+        <path d="M60 6 L62 12 M60 108 L62 114 M6 60 L12 60 M108 60 L114 60" stroke="#E2BD63" stroke-width="1.2"/>
+        <path d="M67 34C54 34 44 45 44 59C44 73 54 84 67 84C58 80 54 70 54 59C54 48 58 38 67 34Z" fill="#F5D78A" opacity="0.9"/>
+        <circle cx="80" cy="44" r="2.2" fill="#FFF7E4"/>
+        <circle cx="38" cy="38" r="1.5" fill="#E2BD63"/>
+        <circle cx="84" cy="78" r="1.6" fill="#E2BD63"/>
+      </svg>
+    </div>
+    <div class="intro-content">
+      <span class="intro-eyebrow">🌙 2027 정미년(丁未年) · 붉은 촛불과 결실의 해</span>
+      <h2 class="intro-title">별빛 아래 펼쳐지는 나만의 명식,<br>2027년의 문이 열리기 전에 흐름을 먼저 읽어보세요</h2>
+      <p class="intro-lead">
+        2027년 정미년은 밤을 밝히는 은은한 불꽃 <strong>정화(丁)</strong>와 만물을 여물게 하는 <strong>미토(未)</strong>가 만나는 해입니다.
+        기운이 크게 요동치는 해일수록, 내 사주에 넘치는 기운과 <strong>부족한 오행 1가지</strong>를 먼저 아는 사람이 가장 좋은 타이밍을 잡습니다.
+      </p>
+      <div class="intro-cta-row">
+        <a class="intro-cta-btn" href="#nameInput">🔮 내 2027 운명 열어보기 ↓</a>
+        <span class="intro-sub-pill">✨ 정통 만세력 · 9대 심층 풀이 · 오행 개운 처방 100% 무료</span>
       </div>
-      <div class="intro-point">
-        <strong>📆 2027년 12개월 흐름</strong>
-        피해야 할 달과 귀인이 들어오는 달을 미리 짚어 재물·이직·인연의 타이밍을 잡으세요.
-      </div>
-      <div class="intro-point">
-        <strong>✨ 무료 풀이 + 개운 처방</strong>
-        생년월일시만 넣으면 9대 심층 리포트와 내 기운을 채워줄 개운템 5종까지 한눈에 열립니다.
+      <div class="intro-points">
+        <div class="intro-point">
+          <strong>🕯️ 왜 지금 사주를 봐야 할까요?</strong>
+          다가올 해의 흐름을 미리 알면, 막힐 달엔 잠시 쉬고 귀인이 들어오는 달에 과감히 움직일 수 있습니다.
+        </div>
+        <div class="intro-point">
+          <strong>📆 2027년 1~12월 월별 길흉</strong>
+          재물·계약·이직·인연이 열리는 결정적 시기와 조심해야 할 달을 한눈에 짚어드립니다.
+        </div>
+        <div class="intro-point">
+          <strong>🍀 부족한 오행 개운 처방</strong>
+          내 사주에 빈 기운을 채워줄 행운 컬러·방향·숫자와 오늘의 개운 아이템까지 바로 추천해 드려요.
+        </div>
       </div>
     </div>
   </section>
