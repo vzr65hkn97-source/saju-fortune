@@ -2392,8 +2392,7 @@ function downloadFortuneCard(opts) {
       filename: "unmyeong-saju-2027.png",
       sections: [
         { heading: "⚖️ 오행 분포 & 부족한 기운", body: elDist },
-        { heading: "📜 2027 정미년 핵심 풀이", body: sum.replace(/
-+/g, " ") },
+        { heading: "📜 2027 정미년 핵심 풀이", body: sum.replace(/\n+/g, " ") },
         { heading: "🍀 2027 행운 가이드", body: "운명서당에서 1~12월 월별 운세와 내 사주 맞춤 개운 아이템까지 무료로 확인해 보세요!" }
       ]
     });
@@ -2419,8 +2418,7 @@ function downloadFortuneCard(opts) {
       try { await navigator.share({ title: "운명서당 · 2027 정미년 무료 사주", text, url }); return; } catch {}
     }
     try {
-      await navigator.clipboard.writeText(`${text}
-${url}`);
+      await navigator.clipboard.writeText(`${text}\n${url}`);
       const btn = document.activeElement; if (btn && btn.tagName === "BUTTON") { const orig = btn.textContent; btn.textContent = "✅ 복사 완료! 바로 붙여넣기 하세요"; setTimeout(() => { btn.textContent = orig; }, 2200); }
     } catch {}
   }
