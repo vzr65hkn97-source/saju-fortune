@@ -673,25 +673,26 @@ html, body {
 
       <div class="section-block" id="freeAnalysis"></div>
 
-      <!-- Monetization 1: Premium Paywall -->
+      <!-- Full Free 9-Section Report -->
       <div class="premium-box" id="premiumBox">
         <div class="premium-head">
-          <h3>💎 심층 프리미엄 리포트</h3>
-          <span class="price-pill" id="priceBadge">₩990</span>
+          <h3>💎 2027 정미년 심층 사주 리포트</h3>
+          <span class="price-pill" id="priceBadge">무료 전체 공개</span>
         </div>
+        <div id="lockedView" class="hidden"></div>
+        <div id="unlockedView"></div>
+      </div>
 
-        <div id="lockedView">
-          <div class="blur-preview">
-            <strong>2027년 정미년(丁未年) 9대 심층 리포트 (총운·재물·직업·연애·1~12월 월별 운세·궁합·건강·개운 처방)</strong><br>
-            상반기 2~5월은 귀인의 도움으로 계약·결실이 뚜렷하며, 하반기 9~10월에는 그동안 준비한 일들이 수익과 성과로 돌아오는 흐름입니다. 배우자궁과의 합(合) 기운과 12개월 상세 흐름을 확인해 보세요...
-          </div>
-          <div class="pay-actions">
-            <button class="btn-gold" id="payBtn" type="button">990원 결제하고 자세히 보기</button>
-            <button class="btn-outline" id="demoUnlockBtn" type="button">체험용 잠금해제</button>
-          </div>
+      <!-- Optional Bokchae (Donation) & PDF Card -->
+      <div class="partner-card" style="margin-top:12px;background:linear-gradient(135deg,#fffaf0,#fff);border-color:#d9bf83;">
+        <div class="partner-info">
+          <strong>🕯️ 풀이가 마음에 드셨다면 · 운명서당 복채(응원) 남기기</strong>
+          <span>익명 닉네임으로 가볍게 응원하거나 14쪽 PDF 가이드를 소장할 수 있어요</span>
         </div>
-
-        <div id="unlockedView" class="hidden"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a class="partner-link" href="https://ctee.kr/place/unmyeong_saju/donation" target="_blank" rel="noopener">복채 보내기</a>
+          <a class="partner-link" style="background:#5a4632;" href="https://ctee.kr/item/store/133111" target="_blank" rel="noopener">PDF 가이드</a>
+        </div>
       </div>
 
       <!-- Monetization 2: Dynamic Affiliate Slot -->
@@ -1033,10 +1034,10 @@ function runAnalysis(countView = true) {
   `;
 
   // 유료 프리미엄 영역 갱신
-  const unlocked = isUnlocked(currentSignature);
+  const unlocked = true;
   const lockedView = document.getElementById("lockedView");
   const unlockedView = document.getElementById("unlockedView");
-  document.getElementById("priceBadge").textContent = unlocked ? "잠금 해제됨" : `₩${MONETIZATION_CONFIG.priceKRW.toLocaleString()}`;
+  document.getElementById("priceBadge").textContent = "무료 전체 공개";
 
   if (unlocked) {
     lockedView.classList.add("hidden");
