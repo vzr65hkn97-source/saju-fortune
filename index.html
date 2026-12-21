@@ -837,7 +837,84 @@ body::after {
 .rev-box strong { font-family: 'JetBrains Mono', monospace; font-size: 16px; }
 
 .hidden { display: none !important; }
-</style>
+
+    .lucky-all-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(226,189,99,0.22); }
+    .lucky-all-title { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: #F5E0A6; letter-spacing: 0.02em; }
+    .lucky-all-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 780px) { .lucky-all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .lucky-mini {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      background: rgba(15, 19, 34, 0.72); border: 1px solid rgba(226,189,99,0.26);
+      border-radius: 12px; padding: 8px; text-decoration: none; color: inherit;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .lucky-mini:hover { transform: translateY(-2px); border-color: #E2BD63; }
+    .lucky-mini.is-weak { border-color: #E2BD63; box-shadow: 0 0 0 1px rgba(226,189,99,0.35), 0 6px 18px rgba(226,189,99,0.14); }
+    .lucky-mini img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; display: block; }
+    .lucky-mini-badge { font-size: 11px; font-weight: 700; color: #E2BD63; }
+    .lucky-mini-name { font-size: 12px; line-height: 1.35; color: #F5EFE2; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .lucky-mini-cta { font-size: 11.5px; font-weight: 700; color: #F5E0A6; margin-top: 2px; }
+
+  
+    .intro-hero {
+      position: relative;
+      margin: 0 0 18px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(24, 29, 52, 0.88), rgba(14, 17, 32, 0.92));
+      border: 1px solid rgba(226, 189, 99, 0.34);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 240, 200, 0.08);
+    }
+    .intro-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #E2BD63;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .intro-title {
+      margin: 0 0 10px;
+      font-family: "Noto Serif KR", "Hahmlet", serif;
+      font-size: clamp(19px, 2.6vw, 24px);
+      line-height: 1.42;
+      color: #FFF7E4;
+      word-break: keep-all;
+    }
+    .intro-lead {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #D6D0C4;
+      word-break: keep-all;
+    }
+    .intro-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .intro-points { grid-template-columns: 1fr; }
+      .intro-hero { padding: 16px; }
+    }
+    .intro-point {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(226, 189, 99, 0.18);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #E5DFD2;
+      word-break: keep-all;
+    }
+    .intro-point strong {
+      display: block;
+      color: #F5E0A6;
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -851,6 +928,28 @@ body::after {
     </div>
     <button class="owner-badge" id="openRevenueBtn" type="button">수익 설정 · 통계</button>
   </header>
+
+  <section class="intro-hero" aria-label="2027 정미년 운명서당 소개">
+    <span class="intro-eyebrow">🕯️ 2027 정미년(丁未年) · 붉은 촛불과 결실의 해</span>
+    <h2 class="intro-title">운명은 정해져 있지 않지만,<br>흐름을 먼저 읽은 사람에겐 길이 보입니다</h2>
+    <p class="intro-lead">
+      다가오는 2027년 정미년은 하늘의 은은한 불꽃 <strong>정화(丁)</strong>와 땅의 결실 <strong>미토(未)</strong>가 만나, 그동안 공들여 온 일이 현실의 성과로 익어가는 전환점의 해입니다.
+    </p>
+    <div class="intro-points">
+      <div class="intro-point">
+        <strong>🔮 왜 사주를 봐야 할까요?</strong>
+        타고난 기질과 내게 <strong>부족한 오행 1가지</strong>만 알아도, 힘쓸 때와 쉬어갈 때가 선명해집니다.
+      </div>
+      <div class="intro-point">
+        <strong>📆 2027년 12개월 흐름</strong>
+        피해야 할 달과 귀인이 들어오는 달을 미리 짚어 재물·이직·인연의 타이밍을 잡으세요.
+      </div>
+      <div class="intro-point">
+        <strong>✨ 무료 풀이 + 개운 처방</strong>
+        생년월일시만 넣으면 9대 심층 리포트와 내 기운을 채워줄 개운템 5종까지 한눈에 열립니다.
+      </div>
+    </div>
+  </section>
 
   <div class="main-grid">
     <!-- Left: Input Form -->
@@ -948,6 +1047,10 @@ body::after {
             </div>
             <a class="lucky-cta" id="partnerLink" href="https://link.coupang.com/a/jEWw99EavQ" target="_blank" rel="noopener sponsored">행운템 자세히 보기 →</a>
           </div>
+        </div>
+        <div class="lucky-all-wrap">
+          <p class="lucky-all-title">✨ 오늘의 오행 개운템 5선 한눈에 보기</p>
+          <div class="lucky-all-grid" id="luckyAllGrid"></div>
         </div>
         <p class="lucky-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </section>
@@ -1094,6 +1197,25 @@ function renderLucky(el, personal) {
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
   });
+
+  const allGrid = document.getElementById("luckyAllGrid");
+  if (allGrid) {
+    const order = [...Object.keys(links)].sort((a, b) => (a === personalWeakEl ? -1 : b === personalWeakEl ? 1 : 0));
+    allGrid.innerHTML = order.map(k => {
+      const it = links[k];
+      const isWeak = personalWeakEl === k;
+      return `
+        <a class="lucky-mini ${isWeak ? "is-weak" : ""}" href="${it.url}" target="_blank" rel="noopener sponsored">
+          <div>
+            <img src="${it.img}" alt="${it.alt || it.title}" loading="lazy">
+            <div class="lucky-mini-badge" style="margin-top:6px;">${it.emoji} ${LUCKY_TAB_LABEL[k] || k}${isWeak ? " · 내 부족 기운" : ""}</div>
+            <div class="lucky-mini-name">${it.title}</div>
+          </div>
+          <div class="lucky-mini-cta">쿠팡에서 보기 →</div>
+        </a>
+      `;
+    }).join("");
+  }
 }
 
 function initLuckyTabs() {
