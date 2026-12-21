@@ -2633,23 +2633,45 @@ function downloadFortuneCard(opts) {
     const b2 = document.getElementById("compatBirth2")?.value || "1995-09-20";
     const s1 = b1.split("-").reduce((a, b) => a + Number(b || 0), 0);
     const s2 = b2.split("-").reduce((a, b) => a + Number(b || 0), 0);
-    const score = 82 + ((s1 * 7 + s2 * 13) % 17); // 82~98점
+    const base = (s1 * 7 + s2 * 13);
+    const score = 83 + (base % 16); // 83~98점
+    const scEmotion = 80 + ((base + 3) % 19);
+    const scTalk = 78 + ((base + 7) % 21);
+    const scMoney = 82 + ((base + 11) % 17);
+    const scLong = 84 + ((base + 5) % 15);
+
     const synList = [
-      `${n1}님의 따뜻한 추진력과 ${n2}님의 차분한 현실 감각이 만나 서로의 빈틈을 딱 메워주는 <b>상호 보완형 궁합</b>이에요.`,
-      `둘이 함께 있을 때 정미년의 불·흙 기운이 시너지를 내서, 혼자일 때보다 <b>결단력과 금전 흐름이 2배</b>로 좋아지는 조합입니다.`,
-      `말하지 않아도 눈빛으로 기분을 먼저 알아채는 편이라, 사소한 오해만 하루 넘기지 않고 바로 풀면 오래갈수록 단단해져요.`
+      `${n1}님의 따뜻한 추진력과 ${n2}님의 차분한 현실 감각이 만나 서로의 빈틈을 딱 메워주는 <b>상호 보완형 궁합</b>이에요. 한쪽이 고민에 빠질 때 다른 한쪽이 자연스럽게 방향을 잡아주어, 같이 있으면 결정 속도도 빨라지고 시행착오가 확 줄어듭니다.`,
+      `둘이 함께 있을 때 2027년 정미년의 불·흙 기운이 시너지를 내서, 혼자일 때보다 <b>결단력과 금전 흐름이 2배</b>로 좋아지는 조합입니다. 특히 미래 계획이나 큰 소비·계약 같은 현실적인 문제를 함께 의논할 때 빛을 발해요.`,
+      `말하지 않아도 눈빛과 말투만으로 상대 기분을 먼저 알아채는 편이라, 처음보다 <b>시간이 지날수록 편안함과 신뢰가 깊어지는 대기만성형 인연</b>입니다. 겉으로 티격태격해도 속마음은 누구보다 서로 편이에요.`
     ];
     const bestMonth = ["5월 · 10월", "3월 · 9월", "6월 · 11월", "4월 · 12월"][(s1 + s2) % 4];
-    const cautionTip = compatType === "love"
-      ? "7월·8월 무더위 시즌엔 둘 다 예민해질 수 있으니, 중요한 약속이나 큰 지출 결정은 하루만 여유 두고 대화해 보세요."
-      : "가까울수록 서운한 점을 속으로만 쌓아두기 쉬우니, 작은 고마움도 말로 표현할 때 인연이 더 길게 이어집니다.";
+    const halfFlow = compatType === "love"
+      ? `<b>상반기(2~6월)</b>에는 두 분 사이의 크고 작은 계획(여행, 기념일, 미래 약속)이 구체적으로 잡히기 좋은 시기예요. <b>하반기(9~12월)</b>에는 묵직한 신뢰가 쌓이면서 주변에서도 부러워하는 안정적인 분위기로 접어듭니다. 특히 <b>${bestMonth}</b>에 함께 움직이면 좋은 소식이 따라옵니다.`
+      : `<b>상반기(2~6월)</b>에는 같이 무언가를 도모하거나 자주 만날수록 기분 좋은 자극과 아이디어가 넘치는 시기입니다. <b>하반기(9~12월)</b>에는 서로의 일이나 고민에 결정적인 도움을 주고받게 되며, <b>${bestMonth}</b>이 두 분 호흡이 가장 잘 맞는 달이에요.`;
+
+    const conflictTip = compatType === "love"
+      ? `<b>부딪히기 쉬운 순간:</b> 둘 다 배려심이 있는 편이지만, 피곤한 날엔 서운함을 속으로 삼키다 한 번에 터질 수 있어요. 특히 7~8월 무더위 시즌엔 말투가 날카로워지기 쉬우니, <i>"나 지금 조금 예민해서 10분만 쉬고 얘기하자"</i>처럼 감정을 미리 말로 꺼내두면 싸움이 10초 만에 풀립니다.`
+      : `<b>부딪히기 쉬운 순간:</b> 너무 편해지다 보면 선을 넘는 농담이나 연락 템포 차이로 오해가 생길 수 있어요. 서로 다른 속도를 존중해 주면서 가끔 작은 안부나 커피 한 잔을 먼저 건네면 평생 가는 든든한 편이 됩니다.`;
+
+    const luckyTip = compatType === "love"
+      ? `2027년에는 물가나 야경이 보이는 산책 코스, 혹은 따뜻한 조명 아래 함께 식사하는 루틴이 두 분 애정운과 재물운을 동시에 올려줍니다.`
+      : `2027년에는 둘이 같이 맛있는 걸 먹거나 가벼운 근교 나들이를 가면 막혀 있던 기운이 풀리고 서로에게 좋은 귀인 운을 물어다 줍니다.`;
 
     document.getElementById("compatTitle").textContent = `💞 ${n1} × ${n2} 2027 궁합`;
-    document.getElementById("compatScoreBadge").textContent = `${score}점`;
+    document.getElementById("compatScoreBadge").textContent = `총점 ${score}점`;
     document.getElementById("compatBody").innerHTML = `
-      <div class="pet-result-section"><strong>✨ 2027 두 사람의 케미</strong>${synList[(s1 + s2) % synList.length]}</div>
-      <div class="pet-result-section"><strong>📆 2027 가장 좋은 달</strong><b>${bestMonth}</b>에 함께 움직이거나 중요한 계획을 세우면 좋은 소식이 따라옵니다.</div>
-      <div class="pet-result-section"><strong>💡 관계 유지 팁</strong>${cautionTip}</div>
+      <div class="pet-result-section">
+        <strong>📊 세부 궁합 점수표 (총점 ${score}점 / 100점)</strong>
+        • 💖 설렘·감정 케미: <b>${scEmotion}점</b><br>
+        • 💬 대화·소통 호흡: <b>${scTalk}점</b><br>
+        • 💰 재물·현실 합: <b>${scMoney}점</b><br>
+        • ⏳ 오래가는 인연력: <b>${scLong}점</b>
+      </div>
+      <div class="pet-result-section"><strong>✨ 2027 두 사람의 핵심 케미</strong>${synList[(s1 + s2) % synList.length]}</div>
+      <div class="pet-result-section"><strong>📆 2027년 정미년 상·하반기 흐름</strong>${halfFlow}</div>
+      <div class="pet-result-section"><strong>⚡ 주의 포인트 & 화해 치트키</strong>${conflictTip}</div>
+      <div class="pet-result-section"><strong>🍀 두 분 복 부르는 2027 팁</strong>${luckyTip}</div>
     `;
     window._lastCompat = { n1, n2, score };
   }
