@@ -730,6 +730,7 @@ html, body {
 // =========================================================
 const MONETIZATION_CONFIG = {
   priceKRW: 990,
+  kakaopayUrl: "https://qr.kakaopay.com/Ej7sppJyt",
   // 포트원(PortOne) / 토스페이먼츠 연동용 상점 ID (외부 웹 배포 시 사용)
   portOneStoreId: "",
   portOneChannelKey: "",
@@ -1071,15 +1072,19 @@ function openPayModal(mode) {
   const confirmBtn = document.getElementById("modalConfirmBtn");
 
   if (mode === "pay") {
-    title.textContent = "💎 프리미엄 리포트 결제";
-    desc.textContent = "실제 서비스 배포 시 토스페이먼츠 / 포트원 / 카카오페이 결제창이 뜨며, 현재는 테스트 결제로 바로 확인하실 수 있어요.";
+    title.textContent = "💛 카카오페이 990원 송금";
+    desc.textContent = "아래 버튼으로 990원을 송금하신 뒤, 입금자명을 적고 완료 버튼을 누르면 심층 사주 리포트가 바로 열립니다.";
     body.innerHTML = `
-      <div class="rev-box">
+      <div class="rev-box" style="margin-bottom:10px;">
         <small>결제 상품</small>
         <strong>심층 사주·2027년 운세 (${MONETIZATION_CONFIG.priceKRW.toLocaleString()}원)</strong>
       </div>
+      <a href="${MONETIZATION_CONFIG.kakaopayUrl}" target="_blank" rel="noopener" class="btn-gold" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px;background:#FEE500;color:#191919;">
+        카카오페이로 990원 송금하기
+      </a>
+      <input class="input" id="payerNameInput" type="text" placeholder="송금하신 입금자명 (선택)">
     `;
-    confirmBtn.textContent = "990원 결제 완료 (테스트)";
+    confirmBtn.textContent = "송금 완료 · 리포트 열기";
     confirmBtn.classList.remove("hidden");
   } else {
     const st = getStats();
