@@ -2732,23 +2732,29 @@ function downloadFortuneCard(opts) {
     { grade: "🎯 성취·합격운", title: "원하는 목표에 한 걸음 닿는 날", msg: "그동안 공들여 준비한 일이 작게라도 결과로 보이기 시작하는 날이에요. 스스로를 믿고 끝까지 밀고 나가 보세요.", color: "로얄 블루", item: "단정한 메모지" },
     { grade: "🍀 횡재·행운운", title: "소소한 행운이 연달아 오는 날", msg: "길 가다 반가운 소식을 듣거나 뜻밖의 선물이 생기기 좋은 운이에요. 가벼운 산책으로 바깥 공기를 쐬어 보세요.", color: "에메랄드 · 화이트", item: "달콤한 디저트" }
   ];
+  const TALISMAN_NAMES = ["☀️ 금빛 해 부적", "🌙 초승달 부적", "🌸 만개 매화 부적", "🐉 청룡 수호 부적"];
   function openTalismanSlot(slotIdx) {
     const todaySeed = Number(new Date().toISOString().slice(0, 10).replace(/-/g, ""));
     const t = TALISMANS[(todaySeed + Number(slotIdx || 0)) % TALISMANS.length];
-    document.querySelectorAll(".talisman-pick-btn").forEach((b) => {
-      b.classList.toggle("is-picked", Number(b.dataset.slot) === Number(slotIdx));
-    });
+    const deck = document.getElementById("talismanDeck");
+    if (deck) deck.style.display = "none";
     const area = document.getElementById("talismanCardArea");
     if (area) {
       area.innerHTML = `
+        <div style="font-size:12.5px;color:#E2BD63;font-weight:700;margin-bottom:8px;">내가 뽑은 부적 · ${TALISMAN_NAMES[Number(slotIdx) || 0]}</div>
         <div class="talisman-seal">${t.grade}</div>
         <h3 style="margin:0 0 10px;font-size:20px;color:#FFF7E4;">${t.title}</h3>
         <p style="margin:0 0 16px;font-size:14.5px;line-height:1.7;color:#EAE4D7;">${t.msg}</p>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:#F5D78A;">
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:#F5D78A;margin-bottom:16px;">
           <span style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);">🎨 행운 컬러: ${t.color}</span>
           <span style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);">✨ 오늘의 팁: ${t.item}</span>
         </div>
+        <button type="button" id="resetTalismanBtn" style="padding:8px 16px;border-radius:999px;border:1px solid rgba(226,189,99,0.4);background:rgba(255,255,255,0.06);color:#F5E0A6;font-size:12.5px;font-weight:700;cursor:pointer;">🔄 다른 부적 다시 뽑기</button>
       `;
+      document.getElementById("resetTalismanBtn")?.addEventListener("click", () => {
+        if (deck) deck.style.display = "grid";
+        area.innerHTML = `<p style="margin:6px 0;font-size:14.5px;color:#F5E0A6;">👆 위 4장의 부적 중 하나를 터치해 오늘의 운세를 열어보세요!</p>`;
+      });
     }
     window._lastTalisman = t;
   }
