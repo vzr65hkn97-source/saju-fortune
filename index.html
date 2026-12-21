@@ -1396,9 +1396,7 @@ body::after {
       </section>
 
       <!-- Monetization 3: Ad Slot -->
-      <div class="ad-slot">
-        광고 배너 영역 (외부 배포 시 Google AdSense / Kakao AdFit 스크립트 삽입 위치)
-      </div>
+      <!-- 추후 Google AdSense / Kakao AdFit 스크립트 삽입 위치 -->
     </section>
   </div>
 </div>
@@ -2209,6 +2207,18 @@ function downloadFortuneCard(opts) {
   ctx.strokeStyle = "rgba(226, 189, 99, 0.72)";
   ctx.lineWidth = 4;
   ctx.strokeRect(28, 28, 844, 1164);
+  // Fast 2D crescent moon accent (top-right, zero lag)
+  ctx.save();
+  ctx.fillStyle = "rgba(226, 189, 99, 0.14)";
+  ctx.beginPath();
+  ctx.arc(790, 118, 36, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#121528";
+  ctx.beginPath();
+  ctx.arc(804, 112, 32, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
   ctx.strokeStyle = "rgba(226, 189, 99, 0.25)";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(42, 42, 816, 1136);
