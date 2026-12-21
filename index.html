@@ -2108,15 +2108,20 @@ function applyCategoryCatalog(cat) {
     b.classList.toggle("is-active", b.dataset.cat === cat);
   });
   // Update the active featured card & 5-grid from CATEGORY_CATALOG
-  const activeTab = document.querySelector(".lucky-tab.is-active");
-  const el = activeTab ? activeTab.dataset.el : "mok";
+  const activeTab = document.querySelector('.lucky-tab[aria-selected="true"], .lucky-tab.active, .lucky-tab.is-active');
+  const elMap = { "목": "mok", "화": "hwa", "토": "to", "금": "geum", "수": "su" };
+  let el = activeTab?.dataset?.el || "mok";
+  if (!data[el] && activeTab) {
+    const txt = activeTab.textContent || "";
+    for (const k of Object.keys(elMap)) { if (txt.includes(k)) { el = elMap[k]; break; } }
+  }
   const item = data[el] || data.mok;
-  const img = document.getElementById("luckyImg");
-  const badge = document.getElementById("luckyElBadge");
-  const nameEl = document.getElementById("luckyName");
-  const descEl = document.getElementById("luckyDesc");
-  const chipsEl = document.getElementById("luckyChips");
-  const btn = document.getElementById("luckyBtn");
+  const img = document.getElementById("partnerImg");
+  const badge = document.getElementById("luckyForYou");
+  const nameEl = document.getElementById("partnerTitle");
+  const descEl = document.getElementById("partnerDesc");
+  const chipsEl = document.getElementById("partnerChips");
+  const btn = document.getElementById("partnerLink");
   if (img) { img.src = item.img; img.alt = item.name; }
   if (badge) badge.textContent = item.tag;
   if (nameEl) nameEl.textContent = `${item.name} · ${item.price}`;
