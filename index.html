@@ -21,48 +21,28 @@
   cinnabar stamp seals, and five-element (목화토금수) natural mineral pigments.
 */
 :root {
-  --bg: #F7F3EA;
-  --surface: #FFFDF8;
-  --surface-2: #F0EAE0;
-  --ink: #1C1917;
-  --ink-muted: #6B635B;
-  --border: #DFD6C7;
-  --seal: #B8382C;
-  --seal-soft: rgba(184, 56, 44, 0.1);
-  --gold: #9A7228;
-  --gold-soft: rgba(154, 114, 40, 0.12);
+  color-scheme: dark;
+  --bg: #090C1A;
+  --surface: #161B33;
+  --surface-2: #1E2442;
+  --ink: #F5EDDC;
+  --ink-muted: #B4AC99;
+  --border: #353C60;
+  --seal: #E05244;
+  --seal-soft: rgba(224, 82, 68, 0.16);
+  --gold: #E2BD63;
+  --gold-soft: rgba(226, 189, 99, 0.14);
+  --card-glass: rgba(255, 255, 255, 0.055);
+  --night-deep: #070A17;
 
-  --wood: #2E7D5B;
-  --fire: #C84336;
-  --earth: #B8862D;
-  --metal: #5C6672;
-  --water: #2B5B84;
+  --wood: #3C9A74;
+  --fire: #DD5A4E;
+  --earth: #B07E2A;
+  --metal: #7E8A9C;
+  --water: #4A86BC;
 
   --radius: 14px;
-  --shadow: 0 2px 12px rgba(28, 25, 23, 0.05);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111318;
-    --surface: #191D25;
-    --surface-2: #222733;
-    --ink: #F2EDE4;
-    --ink-muted: #9E9689;
-    --border: #2C3240;
-    --seal: #E05A4E;
-    --seal-soft: rgba(224, 90, 78, 0.16);
-    --gold: #D4AF5A;
-    --gold-soft: rgba(212, 175, 90, 0.14);
-
-    --wood: #47A87D;
-    --fire: #E86558;
-    --earth: #D9A74A;
-    --metal: #9BA5B4;
-    --water: #4E8EC4;
-
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  }
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -75,6 +55,55 @@ html, body {
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.55;
   overflow-x: hidden;
+}
+
+/* ★ 신비롭고 몽환적인 밤 서당 · 점집 무드 */
+html { background: var(--night-deep); }
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 540px at 86% -8%, rgba(226, 189, 99, 0.20), transparent 62%),
+    radial-gradient(900px 520px at 6% 106%, rgba(118, 92, 210, 0.24), transparent 62%),
+    radial-gradient(760px 460px at 48% 42%, rgba(46, 74, 150, 0.22), transparent 72%),
+    linear-gradient(180deg, #070A17 0%, #0D1228 42%, #080B1A 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(255, 246, 220, 0.9), transparent 55%),
+    radial-gradient(1px 1px at 120px 84px, rgba(255, 246, 220, 0.65), transparent 55%),
+    radial-gradient(1.3px 1.3px at 210px 150px, rgba(226, 189, 99, 0.85), transparent 55%),
+    radial-gradient(1px 1px at 60px 200px, rgba(196, 218, 255, 0.6), transparent 55%),
+    radial-gradient(1.7px 1.7px at 170px 250px, rgba(255, 246, 220, 0.55), transparent 55%);
+  background-size: 260px 300px, 300px 260px, 340px 320px, 280px 360px, 380px 280px;
+  opacity: 0.9;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -140px;
+  right: -130px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 238, 194, 0.24) 0%, rgba(226, 189, 99, 0.09) 42%, transparent 68%);
+  filter: blur(4px);
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
 }
 
 .wrap {
@@ -90,9 +119,11 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 16px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid rgba(226, 189, 99, 0.55);
   margin-bottom: 18px;
+  box-shadow: 0 14px 26px -22px rgba(226, 189, 99, 0.8);
 }
+
 
 .brand {
   display: flex;
@@ -104,7 +135,7 @@ html, body {
   width: 42px;
   height: 42px;
   border: 2px solid var(--seal);
-  color: var(--seal);
+  color: #FFD3CA;
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -114,8 +145,10 @@ html, body {
   line-height: 1.05;
   letter-spacing: -0.02em;
   flex-shrink: 0;
-  background: var(--seal-soft);
+  background: radial-gradient(circle at 30% 25%, rgba(224, 82, 68, 0.4), rgba(224, 82, 68, 0.1));
+  box-shadow: 0 0 18px rgba(224, 82, 68, 0.35), inset 0 0 10px rgba(224, 82, 68, 0.25);
 }
+
 
 .brand-text h1 {
   margin: 0;
@@ -123,7 +156,10 @@ html, body {
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: #F7EFD8;
+  text-shadow: 0 0 18px rgba(226, 189, 99, 0.35);
 }
+
 
 .brand-text p {
   margin: 2px 0 0;
@@ -159,13 +195,14 @@ html, body {
 }
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(28, 34, 62, 0.86), rgba(14, 18, 36, 0.92));
+  border: 1px solid rgba(226, 189, 99, 0.28);
   border-radius: var(--radius);
   padding: 18px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 200, 0.08);
   min-width: 0;
 }
+
 
 .panel-title {
   margin: 0 0 14px;
@@ -194,12 +231,14 @@ html, body {
   padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: rgba(7, 10, 24, 0.72);
   color: var(--ink);
   font-family: inherit;
   font-size: 15px;
   outline: none;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.35);
 }
+
 
 .input:focus, .select:focus {
   border-color: var(--seal);
@@ -215,7 +254,7 @@ html, body {
   min-height: 44px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: rgba(7, 10, 24, 0.72);
   color: var(--ink-muted);
   font-family: inherit;
   font-size: 14px;
@@ -224,25 +263,29 @@ html, body {
 }
 
 .seg-btn.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: linear-gradient(135deg, #E9C873 0%, #B98F2E 100%);
+  color: #1E1505;
+  border-color: #E2BD63;
+  box-shadow: 0 4px 14px rgba(226, 189, 99, 0.3);
 }
+
 
 .btn-primary {
   width: 100%;
   min-height: 48px;
   border: none;
   border-radius: 11px;
-  background: var(--seal);
-  color: #fff;
+  background: linear-gradient(135deg, #E9C873 0%, #C5952F 100%);
+  color: #1E1505;
   font-family: 'Hahmlet', serif;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   margin-top: 6px;
   transition: transform 0.12s ease;
+  box-shadow: 0 8px 20px rgba(226, 189, 99, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
+
 
 .btn-primary:active { transform: scale(0.98); }
 
@@ -275,9 +318,9 @@ html, body {
 }
 
 .pillar-col {
-  border: 1px solid var(--border);
+  border: 1px solid rgba(226, 189, 99, 0.22);
   border-radius: 12px;
-  background: var(--bg);
+  background: linear-gradient(180deg, rgba(22, 27, 52, 0.9), rgba(12, 15, 30, 0.92));
   padding: 10px 6px;
   text-align: center;
   min-width: 0;
@@ -285,8 +328,10 @@ html, body {
 
 .pillar-col.day-master {
   border-color: var(--seal);
-  background: var(--seal-soft);
+  background: linear-gradient(180deg, rgba(224, 82, 68, 0.24), rgba(20, 12, 22, 0.82));
+  box-shadow: 0 0 20px rgba(224, 82, 68, 0.25);
 }
+
 
 .pillar-label {
   font-size: 11px;
@@ -306,7 +351,10 @@ html, body {
   padding: 8px 4px;
   color: #fff;
   font-family: 'Hahmlet', serif;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 5px 14px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
+
 
 .glyph-tile.empty {
   background: var(--surface-2);
@@ -411,12 +459,14 @@ html, body {
 /* Monetization: Premium Paywall */
 .premium-box {
   margin-top: 18px;
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid rgba(226, 189, 99, 0.55);
   border-radius: var(--radius);
-  background: var(--gold-soft);
+  background: linear-gradient(180deg, rgba(226, 189, 99, 0.12), rgba(226, 189, 99, 0.04));
   padding: 16px;
   position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(226, 189, 99, 0.06);
 }
+
 
 .premium-head {
   display: flex;
@@ -439,10 +489,11 @@ html, body {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--gold);
-  color: #fff;
+  background: linear-gradient(135deg, #E9C873, #B98F2E);
+  color: #1E1505;
   white-space: nowrap;
 }
+
 
 .blur-preview {
   filter: blur(5px);
@@ -487,53 +538,244 @@ html, body {
 }
 
 /* Affiliate / Ad slots */
-.partner-card {
-  margin-top: 14px;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+/* ★ 오행 개운템 추천 카드 (메인 수익 카드) */
+.lucky-card {
+  margin-top: 18px;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(224, 82, 68, 0.26), transparent 55%),
+    radial-gradient(100% 80% at 0% 100%, rgba(226, 189, 99, 0.14), transparent 60%),
+    linear-gradient(135deg, #241F16 0%, #141A2E 48%, #251A1D 100%);
+  box-shadow: 0 0 0 1px rgba(226, 189, 99, 0.25), 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 34px rgba(226, 189, 99, 0.22);
+  position: relative;
+  overflow: hidden;
 }
-
-.partner-info strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 2px;
+.lucky-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--seal), var(--gold) 50%, var(--seal));
 }
-
-.partner-info span {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
-.partner-link {
-  min-height: 40px;
-  padding: 0 12px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
+.lucky-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.lucky-badge {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #C84336, #8E2A22);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 3px 14px rgba(224, 82, 68, 0.45);
+}
+.lucky-head h3 {
+  margin: 0;
+  font-family: 'Hahmlet', serif;
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #F7EFD8;
+  text-shadow: 0 0 14px rgba(226, 189, 99, 0.25);
+}
+.lucky-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+.lucky-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 189, 99, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lucky-tab img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(226, 189, 99, 0.45);
+  display: block;
+  background: #fff;
+}
+.lucky-tab.active {
+  border-color: var(--gold);
+  background: rgba(226, 189, 99, 0.18);
+  color: #FFE7A8;
+  box-shadow: inset 0 0 0 1px var(--gold), 0 0 14px rgba(226, 189, 99, 0.28);
+}
+.lucky-body { display: flex; flex-direction: column; gap: 14px; }
+.lucky-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(226, 189, 99, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 22px rgba(226, 189, 99, 0.22);
+  min-width: 0;
+}
+.lucky-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 560px) {
+  .lucky-body { flex-direction: row; align-items: stretch; }
+  .lucky-thumb { flex: 0 0 220px; width: 220px; }
+}
+.lucky-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.lucky-for { margin: 0; font-size: 12.5px; font-weight: 800; color: #F7B6A9; letter-spacing: -0.01em; }
+.lucky-title { margin: 0; font-family: 'Hahmlet', serif; font-size: 17px; line-height: 1.4; letter-spacing: -0.01em; color: #F7EFD8; }
+.lucky-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.lucky-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lucky-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(226, 189, 99, 0.14);
+  color: #F0D28A;
+  border: 1px solid rgba(226, 189, 99, 0.32);
   white-space: nowrap;
+}
+.lucky-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 54px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #C84336 0%, #8E2A22 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), 0 0 18px rgba(224, 82, 68, 0.35);
+}
+.lucky-cta:active { transform: scale(0.98); }
+.lucky-disclosure { margin: 12px 0 0; font-size: 11px; color: var(--ink-muted); line-height: 1.5; }
+
+/* ★ 복채(응원) 카드 + 보내는 방법 3단계 */
+.bokchae-card {
+  margin-top: 16px;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(226, 189, 99, 0.55);
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(224, 82, 68, 0.22), transparent 55%),
+    linear-gradient(135deg, #272117 0%, #141A2E 55%, #261C20 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(226, 189, 99, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.bokchae-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #D4AF37, var(--seal) 55%, #D4AF37);
+}
+.bokchae-head { display: flex; gap: 12px; align-items: flex-start; }
+.bokchae-seal {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid var(--seal);
+  background: radial-gradient(circle at 30% 25%, rgba(224, 82, 68, 0.36), rgba(224, 82, 68, 0.1));
+  color: #FFD3CA;
+  font-family: 'Hahmlet', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 14px rgba(224, 82, 68, 0.3);
+}
+.bokchae-head h3 {
+  margin: 0 0 4px;
+  font-family: 'Hahmlet', serif;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #F7EFD8;
+}
+.bokchae-head p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #E9E2D2; }
+.bokchae-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn-bokchae {
+  flex: 1 1 150px;
+  min-height: 50px;
+  padding: 0 14px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #C84336 0%, #8E2A22 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+.btn-bokchae:active { transform: scale(0.98); }
+.btn-bokchae-pdf {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  border: 1px solid rgba(226, 189, 99, 0.55);
+  box-shadow: none;
+}
+.bokchae-steps {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(226, 189, 99, 0.4);
+  background: rgba(255, 255, 255, 0.045);
+}
+.bokchae-steps-title {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: -0.01em;
+}
+.bokchae-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bokchae-steps li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.step-num {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #C84336;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
 }
 
 .ad-slot {
   margin-top: 16px;
   padding: 12px;
-  border: 1px dashed var(--border);
+  border: 1px dashed rgba(226, 189, 99, 0.3);
   border-radius: 10px;
   text-align: center;
   font-size: 12px;
   color: var(--ink-muted);
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.03);
 }
+
 
 /* Modal */
 .modal-backdrop {
@@ -683,27 +925,53 @@ html, body {
         <div id="unlockedView"></div>
       </div>
 
-      <!-- Optional Bokchae (Donation) & PDF Card -->
-      <div class="partner-card" style="margin-top:12px;background:linear-gradient(135deg,#fffaf0,#fff);border-color:#d9bf83;">
-        <div class="partner-info">
-          <strong>🕯️ 풀이가 마음에 드셨다면 · 운명서당 복채(응원) 남기기</strong>
-          <span>익명 닉네임으로 가볍게 응원하거나 14쪽 PDF 가이드를 소장할 수 있어요</span>
+      <!-- ★ Monetization 1: 오행 개운템 추천 (가장 크게, 리포트 바로 아래) -->
+      <section class="lucky-card" id="partnerCard" aria-label="부족한 오행을 채워주는 개운 처방 아이템">
+        <div class="lucky-head">
+          <span class="lucky-badge">🔮 부족한 오행을 채워주는 개운 처방 아이템</span>
+          <h3 id="luckyHeadline">부족한 오행을 채워줄 개운템</h3>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <a class="partner-link" href="https://ctee.kr/place/unmyeong_saju/donation" target="_blank" rel="noopener">복채 보내기</a>
-          <a class="partner-link" style="background:#5a4632;" href="https://ctee.kr/item/store/133111" target="_blank" rel="noopener">PDF 가이드</a>
+        <div class="lucky-tabs" id="luckyTabs" role="tablist" aria-label="오행별 개운템 보기"></div>
+        <div class="lucky-body">
+          <div class="lucky-thumb">
+            <img id="partnerImg" src="./assets/lucky-mok.jpg" alt="목(木) 기운을 채우는 개운죽 수경재배 세트" loading="lazy">
+          </div>
+          <div class="lucky-info">
+            <p class="lucky-for" id="luckyForYou">🌿 목(木) 기운 보충 · 성장운·재물운</p>
+            <h4 class="lucky-title" id="partnerTitle">모리앤 개운죽 수경재배 세트 (2개입) · 16,900원</h4>
+            <p class="lucky-desc" id="partnerDesc">개운죽(행운의 대나무)은 막힌 기운을 뻗어나가게 해 성장운과 재물운을 부르는 대표 개운 식물이에요. 사각 유리병과 백자갈까지 함께 들어 있어 책상·창가에 두기만 하면 초록 기운이 차오릅니다.</p>
+            <div class="lucky-chips" id="partnerChips">
+              <span class="lucky-chip">⭐ 리뷰 240+</span>
+              <span class="lucky-chip">🚀 로켓프레시 · 내일 도착</span>
+            </div>
+            <a class="lucky-cta" id="partnerLink" href="https://link.coupang.com/a/jEWw99EavQ" target="_blank" rel="noopener sponsored">행운템 자세히 보기 →</a>
+          </div>
         </div>
-      </div>
+        <p class="lucky-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </section>
 
-      <!-- Monetization 2: Dynamic Affiliate Slot -->
-      <div class="partner-card" id="partnerCard">
-        <div class="partner-info">
-          <strong id="partnerTitle">개운 아이템 추천</strong>
-          <span id="partnerDesc">부족한 오행을 채워주는 데일리 소품</span>
+      <!-- ★ 복채 보내기 카드 + 보내는 방법 3단계 -->
+      <section class="bokchae-card" aria-labelledby="bokchaeTitle">
+        <div class="bokchae-head">
+          <span class="bokchae-seal" aria-hidden="true">福</span>
+          <div>
+            <h3 id="bokchaeTitle">🕯️ 사주가 잘 맞았다면, 가벼운 복채로 좋은 기운을 나눠주세요</h3>
+            <p>1,000원부터 부담 없이 보내는 새해 복채 — 운명서당이 더 좋은 풀이를 이어가는 힘이 됩니다.</p>
+          </div>
         </div>
-        <a class="partner-link" id="partnerLink" href="#" target="_blank" rel="noopener">추천 보기</a>
-      </div>
-      <p style="margin:6px 2px 0;font-size:11px;color:var(--ink-muted);">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <div class="bokchae-actions">
+          <a class="btn-bokchae" href="https://ctee.kr/place/unmyeong_saju/donation" target="_blank" rel="noopener">🕯️ 복채 보내기</a>
+          <a class="btn-bokchae btn-bokchae-pdf" href="https://ctee.kr/item/store/133111" target="_blank" rel="noopener">📄 14쪽 PDF 가이드 소장</a>
+        </div>
+        <div class="bokchae-steps">
+          <p class="bokchae-steps-title">복채 보내는 방법 · 3단계</p>
+          <ol>
+            <li><span class="step-num">1</span><span><strong>[복채 보내기]</strong> 버튼 클릭 → 크티(운명서당) 응원 페이지 열기</span></li>
+            <li><span class="step-num">2</span><span>원하는 금액(<strong>1,000원~</strong>) 선택 후 간단한 응원 한마디 입력</span></li>
+            <li><span class="step-num">3</span><span><strong>카카오페이 · 네이버페이 · 카드</strong>로 10초 결제 완료 (닉네임만 공개 · 익명 가능)</span></li>
+          </ol>
+        </div>
+      </section>
 
       <!-- Monetization 3: Ad Slot -->
       <div class="ad-slot">
@@ -736,15 +1004,107 @@ const MONETIZATION_CONFIG = {
   // 포트원(PortOne) / 토스페이먼츠 연동용 상점 ID (외부 웹 배포 시 사용)
   portOneStoreId: "",
   portOneChannelKey: "",
-  // 제휴 마케팅(쿠팡 파트너스 등) 오행별 추천 링크
+  // 제휴 마케팅(쿠팡 파트너스) — 오행별 믿음직한 개운템 5종 (2026.12.21 교체)
   partnerLinks: {
-    목: { title: "🐱 목(木) 새해 개운템 · 2027 고양이 먼슬리 플래너 (6,860원)", desc: "새해 계획과 성장운을 채워주는 13개월 감성 플래너", url: "https://link.coupang.com/a/jESyTmjNcq" },
-    화: { title: "🌅 화(火) 인테리어 · 16컬러 감성 선셋 무드등 (7,500원)", desc: "방 분위기를 힙하게 바꾸는 노을빛 데스크 무드등", url: "https://link.coupang.com/a/jESv5egh0C" },
-    토: { title: "🪨 토(土) 오브제 · 도자기 스페클 액세서리 트레이 (6,460원)", desc: "반지·향수·차키 올려두기 좋은 감성 세라믹 트레이", url: "https://link.coupang.com/a/jESAkk8v8L" },
-    금: { title: "🍀 금(金) 새해 행운템 · 네잎클로버 깜냥이 키링 (4,000원)", desc: "가방·에어팟에 달아 행운과 재물운을 부르는 데일리 키링", url: "https://link.coupang.com/a/jESCfkw0dM" },
-    수: { title: "🗓️ 수(水) 새해 필수템 · 2027 감성 데스크 탁상달력 (7,950원)", desc: "책상 위 물 흐르듯 유연한 새해 루틴을 잡아주는 캘린더", url: "https://link.coupang.com/a/jESExP05ZY" }
+    목: {
+      emoji: "🌿", element: "목(木)", hanja: "木", theme: "성장운·재물운",
+      title: "모리앤 개운죽 수경재배 세트 (2개입) · 16,900원",
+      desc: "개운죽(행운의 대나무)은 막힌 기운을 뻗어나가게 해 성장운과 재물운을 부르는 대표 개운 식물이에요. 사각 유리병과 백자갈까지 함께 들어 있어 책상·창가에 두기만 하면 초록 기운이 차오릅니다.",
+      chips: ["⭐ 리뷰 240+", "🚀 로켓프레시 · 내일 도착", "🪴 유리병 + 백자갈 포함"],
+      img: "./assets/lucky-mok.jpg",
+      alt: "유리병에 담긴 개운죽 수경재배 세트",
+      url: "https://link.coupang.com/a/jEWw99EavQ"
+    },
+    화: {
+      emoji: "🔥", element: "화(火)", hanja: "火", theme: "열정·애정운",
+      title: "클라(KLAR) 천연 가넷 14k 원석팔찌 (4mm) · 18,800원",
+      desc: "석류석이라 불리는 가넷은 붉은 불기운으로 추진력·열정·애정운을 살려주는 천연 원석이에요. 4mm 슬림 비즈에 14k 금볼 포인트로 세련돼서 매일 차기 좋은 데일리 팔찌입니다.",
+      chips: ["⭐ 리뷰 55+", "💎 천연 가넷 · 14k 골드 포인트", "📏 4mm 슬림 사이즈"],
+      img: "./assets/lucky-hwa.jpg",
+      alt: "붉은 가넷 원석과 금볼이 어우러진 KLAR 데일리 팔찌",
+      url: "https://link.coupang.com/a/jEWFZrWuSy"
+    },
+    토: {
+      emoji: "🏺", element: "토(土)", hanja: "土", theme: "안정·재물운",
+      title: "설월 백자 달항아리 도자기 오브제 화병 · 38,660원",
+      desc: "둥근 백자 달항아리는 비어 있는 중심에 복과 재물을 담는다는 풍수 오브제예요. 도톰한 무광 질감과 고급 선물 상자 포장으로 거실·현관에 두기 좋고 집들이·신년 선물로도 제격입니다.",
+      chips: ["⭐ 5.0 · 리뷰 68+", "🎁 선물 상자 포장", "🇰🇷 백자 도자기"],
+      img: "./assets/lucky-to.jpg",
+      alt: "선물 상자와 함께 놓인 설월 백자 달항아리 도자기 화병",
+      url: "https://link.coupang.com/a/jEWNacDaXQ"
+    },
+    금: {
+      emoji: "🔔", element: "금(金)", hanja: "金", theme: "액막이·재물운",
+      title: "쿠칭아일랜드 오복삼재막이 황동 현관종 · 26,630원",
+      desc: "국내 제조 황동 현관종은 문을 열 때마다 맑은 종소리로 액운을 쫓고 오복을 불러들인다는 전통 개운템이에요. '복(福)' 자 장식이 달린 소코뚜레 디자인으로 예쁜 현관 인테리어 효과까지 있습니다.",
+      chips: ["⭐ 5.0 · 리뷰 3,000+", "🇰🇷 국내 제조 황동", "🧧 오복·삼재막이"],
+      img: "./assets/lucky-geum.jpg",
+      alt: "복 자 장식이 달린 황동 소코뚜레 현관종",
+      url: "https://link.coupang.com/a/jEWRS6XOLs"
+    },
+    수: {
+      emoji: "💧", element: "수(水)", hanja: "水", theme: "평온·대인운",
+      title: "클라(KLAR) 천연 아쿠아마린 14k GF 원석팔찌 (3mm) · 19,800원",
+      desc: "아쿠아마린은 바다처럼 맑은 수기운 원석으로, 마음의 평온과 대인운·흐름운을 열어준다고 알려져 있어요. 3mm 맑은 블루 비즈에 14k GF 금볼 포인트로 손목을 깔끔하게 살려줍니다.",
+      chips: ["⭐ 5.0 · 리뷰 21+", "💎 천연 아쿠아마린 · 14k GF", "📏 3mm 슬림 사이즈"],
+      img: "./assets/lucky-su.jpg",
+      alt: "맑은 파란빛 아쿠아마린 원석의 KLAR 데일리 팔찌",
+      url: "https://link.coupang.com/a/jEWWw8vCrA"
+    }
   }
 };
+
+let personalWeakEl = null;
+let luckyCurrent = null;
+
+const LUCKY_TAB_LABEL = { 목: "목 木", 화: "화 火", 토: "토 土", 금: "금 金", 수: "수 水" };
+
+function renderLucky(el, personal) {
+  const links = MONETIZATION_CONFIG.partnerLinks;
+  const key = links[el] ? el : "목";
+  const item = links[key];
+  if (!item) return;
+  luckyCurrent = key;
+
+  const img = document.getElementById("partnerImg");
+  if (img) { img.src = item.img; img.alt = item.alt || item.title; }
+  const forYou = document.getElementById("luckyForYou");
+  if (forYou) forYou.textContent = `${item.emoji} ${item.element} 기운 보충 · ${item.theme}`;
+  const titleEl = document.getElementById("partnerTitle");
+  if (titleEl) titleEl.textContent = item.title;
+  const descEl = document.getElementById("partnerDesc");
+  if (descEl) descEl.textContent = item.desc;
+  const chipsEl = document.getElementById("partnerChips");
+  if (chipsEl) chipsEl.innerHTML = (item.chips || []).map(c => `<span class="lucky-chip">${c}</span>`).join("");
+  const linkEl = document.getElementById("partnerLink");
+  if (linkEl) linkEl.href = item.url;
+
+  const headline = document.getElementById("luckyHeadline");
+  if (headline) {
+    const nmInput = document.getElementById("nameInput");
+    const nm = ((nmInput && nmInput.value) || "").trim() || "방문자";
+    headline.textContent = (personal && personalWeakEl === key)
+      ? `${nm}님 사주에 부족한 ${item.element} 기운, 이 아이템으로 채워보세요`
+      : `${item.element} 기운을 채워주는 개운템`;
+  }
+  document.querySelectorAll(".lucky-tab").forEach(b => {
+    const on = b.dataset.el === key;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+
+function initLuckyTabs() {
+  const tabs = document.getElementById("luckyTabs");
+  if (!tabs) return;
+  tabs.innerHTML = Object.keys(MONETIZATION_CONFIG.partnerLinks).map(k => {
+    const it = MONETIZATION_CONFIG.partnerLinks[k];
+    return `<button type="button" class="lucky-tab" role="tab" data-el="${k}" aria-selected="false"><img src="${it.img}" alt=""><span>${LUCKY_TAB_LABEL[k] || k}</span></button>`;
+  }).join("");
+  tabs.querySelectorAll(".lucky-tab").forEach(b => {
+    b.addEventListener("click", () => renderLucky(b.dataset.el, true));
+  });
+}
 
 // =========================================================
 // 정통 만세력 계산 엔진 (천간·지지·절기·오호둔월·오서둔시)
@@ -1077,43 +1437,43 @@ function runAnalysis(countView = true) {
 
     unlockedView.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.7;">
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
           <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">✨ 1. ${displayName}님의 2027 정미년(丁未年) 총운</div>
           <p style="margin:0;">2027년은 하늘에서 <strong>정화(丁·${tenGod2027Stem})</strong>, 땅에서 <strong>미토(未·${tenGod2027Branch})</strong> 기운이 들어오는 해입니다. 올해의 핵심 키워드는 <strong>“${yearThemeMap[tenGod2027Stem]}”</strong>이며, 하반기로 갈수록 <strong>${tenGod2027Branch}</strong>의 기운이 현실적인 결과물로 굳어집니다. 원국에서 가장 강한 <strong>${strongEl}(${counts[strongEl]})</strong> 기운을 무기로 삼되, 부족한 <strong>${weakEl}(${counts[weakEl]})</strong> 기운을 의식적으로 채워주면 운의 기복 없이 탄탄하게 치고 나갈 수 있습니다.</p>
         </div>
 
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
-          <div style="font-weight:700;color:#8a6b2e;margin-bottom:4px;">💰 2. 재물운 & 돈 모이는 전략</div>
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#E2BD63;margin-bottom:4px;">💰 2. 재물운 & 돈 모이는 전략</div>
           <p style="margin:0 0 6px;">${trait.wealth}</p>
           <p style="margin:0;color:var(--ink-muted);font-size:13px;"><strong>2027 재물 포인트:</strong> 상반기(2~5월)에는 새로운 수익 파이프라인이나 계약·협상 기회가 들어오기 좋고, 7~8월은 충동 지출·보증·큰 현금 이동을 조심하는 편이 유리합니다. 10~12월에는 연초에 심어둔 일들이 정산·보너스·자산 상승으로 돌아오는 흐름입니다.</p>
         </div>
 
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
           <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">💼 3. 직업·커리어·이직운</div>
           <p style="margin:0;">${careerAdvice} 2027년에는 특히 <strong>${tenGod2027Stem}</strong>의 영향으로 기존의 방식을 조금 바꿔 새로운 툴이나 사이드 프로젝트를 병행할 때 성과가 2배로 커집니다. 이직이나 직무 전환을 고민 중이라면 봄(3~4월)과 초가을(9월)이 가장 좋은 타이밍입니다.</p>
         </div>
 
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
-          <div style="font-weight:700;color:#9b2c2c;margin-bottom:4px;">💘 4. 연애·결혼·인간관계운 (${dayBranchObj.ko} 일지)</div>
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#FF9A8D;margin-bottom:4px;">💘 4. 연애·결혼·인간관계운 (${dayBranchObj.ko} 일지)</div>
           <p style="margin:0 0 6px;">${trait.love}</p>
           <p style="margin:0;color:var(--ink-muted);font-size:13px;"><strong>2027 인연 조언:</strong> 정미년의 따뜻한 화·토 기운이 감정을 솔직하게 열어주는 역할을 합니다. 커플·예비부부는 5~6월과 10월에 중요한 약속이나 미래 계획이 구체화되기 좋고, 솔로는 모임·지인 소개·취미 활동에서 결이 맞는 인연을 만날 확률이 높습니다.</p>
         </div>
 
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
-          <div style="font-weight:700;color:#2f6b4f;margin-bottom:4px;">🗓️ 5. 2027년 분기별 실행 로드맵</div>
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#7ED3A6;margin-bottom:4px;">🗓️ 5. 2027년 분기별 실행 로드맵</div>
           <p style="margin:0 0 4px;"><strong>• 1분기(1~3월) 씨앗 뿌리기:</strong> 새해 목표와 루틴을 세우고, 미뤄둔 정리·계약 준비를 끝내세요.</p>
           <p style="margin:0 0 4px;"><strong>• 2분기(4~6월) 확장·도약:</strong> 대인관계와 일이 가장 활발히 뻗어 나가는 시기. 제안을 망설이지 말고 잡으세요.</p>
           <p style="margin:0 0 4px;"><strong>• 3분기(7~9월) 점검·내실:</strong> 속도를 잠시 낮추고 건강·지출·서류 디테일을 꼼꼼히 점검하세요.</p>
           <p style="margin:0;"><strong>• 4분기(10~12월) 수확·정산:</strong> 한 해의 노력이 결과와 보상으로 돌아옵니다. 다음 해를 위한 저축·재정비에 좋습니다.</p>
         </div>
 
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
-          <div style="font-weight:700;color:#2b547e;margin-bottom:4px;">🩺 6. 건강 & 멘탈 관리 (${weakEl} 기운 케어)</div>
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#8FC0F0;margin-bottom:4px;">🩺 6. 건강 & 멘탈 관리 (${weakEl} 기운 케어)</div>
           <p style="margin:0;">${healthTip}</p>
         </div>
 
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
-          <div style="font-weight:700;color:#5a3e85;margin-bottom:6px;">📆 7. 2027년 정미년 1월 ~ 12월 월별 상세 운세</div>
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#C3A9F5;margin-bottom:6px;">📆 7. 2027년 정미년 1월 ~ 12월 월별 상세 운세</div>
           <p style="margin:0 0 4px;"><strong>• 1월:</strong> 한 해의 판을 짜기 좋은 달. ${weakEl} 기운을 채우는 작은 습관이나 공부를 시작하면 연중 내내 힘이 됩니다.</p>
           <p style="margin:0 0 4px;"><strong>• 2월 (입춘·새해 기운 시작):</strong> 본격적으로 정미년 기운이 들어옵니다. 새로운 제안이나 연락이 오면 열린 마음으로 검토해 보세요.</p>
           <p style="margin:0 0 4px;"><strong>• 3월:</strong> 대인관계와 활동량이 늘어나는 시기. 협업이나 미팅에서 ${displayName}님의 강점(${strongEl})이 크게 돋보입니다.</p>
@@ -1128,14 +1488,14 @@ function runAnalysis(countView = true) {
           <p style="margin:0;"><strong>• 12월:</strong> 한 해를 뿌듯하게 마무리하며 다음 해를 설계하는 달. 고마운 사람들과의 모임에서 좋은 복이 돌아옵니다.</p>
         </div>
 
-        <div style="background:rgba(255,255,255,0.75);border:1px solid var(--border);border-radius:10px;padding:12px;">
-          <div style="font-weight:700;color:#8c3b5e;margin-bottom:4px;">💞 8. 나와 잘 맞는 귀인 & 연애 궁합</div>
+        <div style="background:var(--card-glass);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#F0A3C2;margin-bottom:4px;">💞 8. 나와 잘 맞는 귀인 & 연애 궁합</div>
           <p style="margin:0 0 4px;"><strong>• 최고의 시너지 (보완 궁합):</strong> 원국에 <strong>${weakEl}</strong> 기운이 풍부한 사람과 함께하면 서로의 빈틈을 완벽하게 채워주며, 같이 있을수록 재물과 심리적 안정감이 커집니다.</p>
           <p style="margin:0;"><strong>• 주의할 관계 포인트:</strong> 같은 <strong>${strongEl}</strong> 기운이 너무 강한 상대와는 자존심 싸움이나 고집 충돌이 생길 수 있으니, 한 박자 쉬어가는 여유가 관계의 핵심입니다.</p>
         </div>
 
-        <div style="background:linear-gradient(135deg,#fff9eb,#fff);border:1px solid #d9bf83;border-radius:10px;padding:12px;">
-          <div style="font-weight:700;color:#8a6b2e;margin-bottom:4px;">🍀 9. ${displayName}님 맞춤 개운 처방전</div>
+        <div style="background:linear-gradient(135deg,rgba(226,189,99,0.16),rgba(226,189,99,0.04));border:1px solid rgba(226,189,99,0.5);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;color:#E2BD63;margin-bottom:4px;">🍀 9. ${displayName}님 맞춤 개운 처방전</div>
           <p style="margin:0 0 4px;">• <strong>부족한 오행:</strong> <strong>${weakEl}</strong> 기운 보완 (과한 ${strongEl} 기운 밸런스 조절)</p>
           <p style="margin:0 0 4px;">• <strong>행운 컬러:</strong> ${luckyColor}</p>
           <p style="margin:0 0 4px;">• <strong>좋은 방향:</strong> ${luckyDir}</p>
@@ -1148,11 +1508,9 @@ function runAnalysis(countView = true) {
     unlockedView.classList.add("hidden");
   }
 
-  // 제휴 추천 카드 동적 매칭
-  const partner = MONETIZATION_CONFIG.partnerLinks[weakEl];
-  document.getElementById("partnerTitle").textContent = partner.title;
-  document.getElementById("partnerDesc").textContent = partner.desc;
-  document.getElementById("partnerLink").href = partner.url;
+  // 개운템 추천 카드: 사주에서 부족한 오행(weakEl) 자동 매칭
+  personalWeakEl = weakEl;
+  renderLucky(weakEl, true);
 }
 
 // 결제 / 수익 통계 모달
@@ -1245,7 +1603,9 @@ document.getElementById("modalConfirmBtn").addEventListener("click", () => {
   runAnalysis(false);
 });
 
-// 초기 실행 (나희님 생년월일 기본 세팅)
+// 오행 개운템 탭 초기화 후 초기 실행 (나희님 생년월일 기본 세션)
+initLuckyTabs();
+renderLucky("목", false);
 runAnalysis(true);
 </script>
 </body>
