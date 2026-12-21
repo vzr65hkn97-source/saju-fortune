@@ -105,13 +105,50 @@ document.addEventListener("click", (e) => {
 });
 
 // ===== Save Result Image with 운명서당 Watermark =====
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, w, h, r);
+  } else {
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+  }
+  ctx.closePath();
+}
+
+function showImagePreviewModal(dataUrl, filename) {
+  let modal = document.getElementById("imgSaveModal");
+  if (modal) modal.remove();
+  modal = document.createElement("div");
+  modal.id = "imgSaveModal";
+  modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(5,6,14,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;";
+  modal.innerHTML = `
+    <div style="max-width:360px;width:100%;background:#13172b;border:1px solid rgba(226,189,99,0.5);border-radius:18px;padding:14px;text-align:center;">
+      <div style="font-size:13px;color:#F5E0A6;font-weight:700;margin-bottom:8px;">📸 이미지를 꾹 눌러 '사진에 저장'하거나 아래 버튼을 누르세요!</div>
+      <img src="${dataUrl}" alt="운명서당 사주 결과 카드" style="width:100%;max-height:60vh;object-fit:contain;border-radius:12px;border:1px solid rgba(226,189,99,0.3);margin-bottom:10px;" />
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <a href="${dataUrl}" download="${filename}" style="flex:1;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#E2BD63,#C6923A);color:#16120B;font-weight:800;font-size:13px;text-decoration:none;">⬇️ 파일 저장</a>
+        <button type="button" id="closeImgModalBtn" style="padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">닫기</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  document.getElementById("closeImgModalBtn")?.addEventListener("click", () => modal.remove());
+  modal.addEventListener("click", (ev) => { if (ev.target === modal) modal.remove(); });
+}
+
 function downloadFortuneCard(opts) {
   const canvas = document.createElement("canvas");
   canvas.width = 900;
   canvas.height = 1220;
   const ctx = canvas.getContext("2d");
 
-  // Background gradient
   const grad = ctx.createLinearGradient(0, 0, 900, 1220);
   grad.addColorStop(0, "#121528");
   grad.addColorStop(0.55, "#1E1220");
@@ -119,7 +156,6 @@ function downloadFortuneCard(opts) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 900, 1220);
 
-  // Gold border
   ctx.strokeStyle = "rgba(226, 189, 99, 0.72)";
   ctx.lineWidth = 4;
   ctx.strokeRect(28, 28, 844, 1164);
@@ -127,10 +163,8 @@ function downloadFortuneCard(opts) {
   ctx.lineWidth = 1.5;
   ctx.strokeRect(42, 42, 816, 1136);
 
-  // Top Red Seal Mark (운명서당)
   ctx.fillStyle = "#B93836";
-  ctx.beginPath();
-  ctx.roundRect(70, 72, 92, 92, 16);
+  drawRoundedRect(ctx, 70, 72, 92, 92, 16);
   ctx.fill();
   ctx.strokeStyle = "#F5D78A";
   ctx.lineWidth = 2;
@@ -142,7 +176,6 @@ function downloadFortuneCard(opts) {
   ctx.fillText("운명", 116, 113);
   ctx.fillText("서당", 116, 147);
 
-  // Header text
   ctx.textAlign = "left";
   ctx.fillStyle = "#E2BD63";
   ctx.font = "bold 22px sans-serif";
@@ -151,23 +184,19 @@ function downloadFortuneCard(opts) {
   ctx.font = "bold 36px serif";
   ctx.fillText(opts.title, 184, 154);
 
-  // Subtitle pill
   ctx.fillStyle = "rgba(226, 189, 99, 0.16)";
-  ctx.beginPath();
-  ctx.roundRect(70, 198, 760, 56, 28);
+  drawRoundedRect(ctx, 70, 198, 760, 56, 28);
   ctx.fill();
   ctx.fillStyle = "#F5E0A6";
   ctx.font = "bold 24px sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(opts.subtitle, 450, 235);
 
-  // Content boxes
   let y = 290;
   ctx.textAlign = "left";
   opts.sections.forEach((sec) => {
     ctx.fillStyle = "rgba(255,255,255,0.05)";
-    ctx.beginPath();
-    ctx.roundRect(70, y, 760, 196, 18);
+    drawRoundedRect(ctx, 70, y, 760, 196, 18);
     ctx.fill();
     ctx.strokeStyle = "rgba(226, 189, 99, 0.25)";
     ctx.lineWidth = 1.5;
@@ -197,7 +226,6 @@ function downloadFortuneCard(opts) {
     y += 218;
   });
 
-  // Bottom Watermark Footer
   ctx.fillStyle = "rgba(226, 189, 99, 0.15)";
   ctx.fillRect(70, 1085, 760, 2);
   ctx.textAlign = "center";
@@ -208,10 +236,18 @@ function downloadFortuneCard(opts) {
   ctx.font = "19px sans-serif";
   ctx.fillText("vzr65hkn97-source.github.io/saju-fortune", 450, 1166);
 
-  const link = document.createElement("a");
-  link.download = opts.filename || "unmyeong-saju-2027.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
+  const dataUrl = canvas.toDataURL("image/png");
+  const filename = opts.filename || "unmyeong-saju-2027.png";
+  // Trigger download AND show preview modal (works 100% on iPhone Safari / Kakao / Threads in-app browser!)
+  try {
+    const link = document.createElement("a");
+    link.download = filename;
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } catch {}
+  showImagePreviewModal(dataUrl, filename);
 }
 
 // ===== Mode Switch & Pet Fortune Logic =====
@@ -343,11 +379,11 @@ ${url}`);
 
   document.getElementById("shareHumanBtn")?.addEventListener("click", () => {
     const elDist = document.getElementById("elementSummaryText")?.textContent || "";
-    shareSite(`2027 정미년 무료 사주 봐봤는데 나는 "${elDist}" 나왔어 👀 너도 한번 해봐!`);
+    shareSite(`2027 정미년 무료 사주 봐봤는데 나는 "${elDist}" 나왔어 👀 너도 한번 해봐!`, document.getElementById("shareHumanBtn"));
   });
   document.getElementById("sharePetBtn")?.addEventListener("click", () => {
     const lp = window._lastPetProfile || { name: "우리 아이" };
-    shareSite(`2027년 ${lp.name} 반려동물 운세 봐봤는데 너무 귀여워 🐾 너희 집 애기도 봐봐!`);
+    shareSite(`2027년 ${lp.name} 반려동물 운세 봐봤는데 너무 귀여워 🐾 너희 집 애기도 봐봐!`, document.getElementById("sharePetBtn"));
   });
 })();
 
