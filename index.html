@@ -2135,10 +2135,12 @@ function applyCategoryCatalog(cat) {
     const labels = { mok: "🌿 목 木", hwa: "🔥 화 火", to: "🏺 토 土", geum: "🔔 금 金", su: "💧 수 水" };
     grid.innerHTML = order.map((k) => {
       const it = data[k];
-      return `<a class="lucky-mini-card" href="${it.url}" target="_blank" rel="noopener noreferrer">
-        <img src="${it.img}" alt="${it.name}" loading="lazy" />
-        <div class="lucky-mini-el">${labels[k]}</div>
-        <div class="lucky-mini-name">${it.name} · ${it.price}</div>
+      return `<a class="lucky-mini" href="${it.url}" target="_blank" rel="noopener sponsored">
+        <div>
+          <img src="${it.img}" alt="${it.name}" loading="lazy">
+          <div class="lucky-mini-badge" style="margin-top:6px;">${labels[k]}</div>
+          <div class="lucky-mini-name">${it.name} · ${it.price}</div>
+        </div>
         <span class="lucky-mini-cta">쿠팡에서 보기 →</span>
       </a>`;
     }).join("");
